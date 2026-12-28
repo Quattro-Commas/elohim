@@ -139,7 +139,7 @@ injects faults and measures which ones the gate *survives*.
 ## Reproducing this
 
 ```bash
-git clone https://github.com/BoozeLee/elohim && cd elohim
+git clone https://github.com/Quattro-Commas/elohim && cd elohim
 python3 tests/test_all.py          # → ALL_SKILLS_PASS
 python3 skills/elohim-harness/scripts/claim_binding.py
 ```
