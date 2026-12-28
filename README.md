@@ -36,6 +36,18 @@ A claim without a check fails, and so does a check that looks at nothing, such a
 not write first. It shows that the checks agree with the claims, not that the work
 is good.
 
+## Use it inside Claude Code
+
+The `elohim-check` plugin does the same job in a conversation. Claude ties each claim to
+a command, shows you the commands, waits for your yes and reports what held:
+
+```
+/plugin install elohim-check --marketplace Quattro-Commas/elohim
+```
+
+It holds instructions and no code, so Claude reads the results itself. `elohim check`
+above decides from the exit codes without an AI.
+
 ## How the gate itself works
 
 > A number is a finding only after its residual was measured.
@@ -337,6 +349,7 @@ gates byte-for-byte as they shipped.
 ```
 skills/elohim-harness/     shared gate: harness_run.py, check_hygiene.py, contract.md
 skills/<skill>/            SKILL.md, ledger.json, backlog.json, instrument/, references/
+plugins/elohim-check/      Claude Code plugin that checks your own claims
 plugins/elohim/            marketplace plugin, its skills/ is a byte-identical copy
 adapters/opencode/         optional opencode plugin: exports ELOHIM_SCRIPT, re-checks on idle
 tools/                     mirror sync, installer, text lint, distribution checks

@@ -21,7 +21,8 @@ Ask in your own words, or type `/elohim-check:check-claims`:
 - "Did you really fix that bug? Show me."
 
 Claude lists each claim with its command and waits. After you say yes, it runs them in
-your project folder and reports every claim as held, false, could not run or unverified.
+your project folder, shows each exit code, and reports every claim as held, false, could
+not run or unverified.
 Only "held" counts as a pass.
 
 ## What it contains

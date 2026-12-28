@@ -15,6 +15,7 @@
     "assume the gap is only in the tests."
   ],
   "exemptions": {
+    "tests/test_check_claims_plugin.py::test_the_skill_makes_every_exit_code_visible": "Added 2026-12-28 with elohim-check 0.2.1. It passes locally and refuses the skill with either half of the rule removed, but no runner has recorded it yet. Declared debt, not a recorded pass; retire this entry once CI records the gate.",
     "tests/test_check_claims_plugin.py::test_the_committed_plugin_matches_its_source": "Added 2026-12-28 when the elohim-check plugin became instructions only. It passes locally and its controls were seen to refuse a changed plugin and a script, but no runner has recorded it yet. Declared debt, not a recorded pass; retire this entry once CI records the gate.",
     "tests/test_check_claims_plugin.py::test_control_a_changed_plugin_is_refused": "Added 2026-12-28 when the elohim-check plugin became instructions only. It passes locally and its controls were seen to refuse a changed plugin and a script, but no runner has recorded it yet. Declared debt, not a recorded pass; retire this entry once CI records the gate.",
     "tests/test_check_claims_plugin.py::test_control_a_script_in_the_source_is_refused": "Added 2026-12-28 when the elohim-check plugin became instructions only. It passes locally and its controls were seen to refuse a changed plugin and a script, but no runner has recorded it yet. Declared debt, not a recorded pass; retire this entry once CI records the gate.",

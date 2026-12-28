@@ -65,3 +65,15 @@ def test_the_marketplace_entry_points_at_the_plugin():
     manifest = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text())
     entry = next(p for p in market["plugins"] if p["name"] == manifest["name"])
     assert (ROOT / entry["source"]).resolve() == PLUGIN
+
+
+def exit_code_rule_missing(text: str) -> bool:
+    """Without both halves, a silent `grep` or `diff` failure reads as a pass."""
+    return not ('echo "exit code: $?"' in text and "If it is missing, you do not know" in text)
+
+
+def test_the_skill_makes_every_exit_code_visible():
+    text = (PLUGIN / SKILL).read_text(encoding="utf-8")
+    assert not exit_code_rule_missing(text)
+    assert exit_code_rule_missing(text.replace('echo "exit code: $?"', ""))
+    assert exit_code_rule_missing(text.replace("If it is missing, you do not know", ""))
