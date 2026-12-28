@@ -1,0 +1,16 @@
+{
+  "name": "elohim-check",
+  "version": "0.1.0",
+  "description": "Checks what Claude says it did. Each claim, such as \"the tests pass\", is tied to a command. You approve the commands, they run, and you see which claims held.",
+  "author": {
+    "name": "BoozeLee"
+  },
+  "repository": "https://github.com/Quattro-Commas/elohim",
+  "license": "MIT",
+  "keywords": [
+    "verification",
+    "testing",
+    "claims",
+    "evidence"
+  ]
+}
