@@ -7,9 +7,9 @@ symlinks. Codex silently drops a symlink or a ``../`` escape when it
 installs a plugin, so a mirrored tree that only works by reference is a
 tree that ships empty.
 
-A second plugin, ``plugins/elohim-check/``, is assembled rather than mirrored: its
-own files come from ``plugin_src/elohim-check/`` and the checker it runs is copied
-from where this repository already keeps it, so the two cannot drift apart.
+A second plugin, ``plugins/elohim-check/``, is copied from ``plugin_src/elohim-check/``.
+Anthropic's directory takes scripts only from Verified organisations, so that plugin
+holds instructions and no code, and this tool refuses to ship any other file type.
 
 Every skill under ``skills/`` is mirrored. A second skill appearing in the
 repository must not need this tool edited before it ships.
@@ -30,13 +30,8 @@ ADAPTER_ROOT = REPO_ROOT / "plugins" / "elohim" / "skills"
 
 CHECK_SOURCE = REPO_ROOT / "plugin_src" / "elohim-check"
 CHECK_PLUGIN = REPO_ROOT / "plugins" / "elohim-check"
-_VENDOR = Path("skills/check-claims/scripts/vendor")
-#: Files the plugin carries that already live elsewhere here: plugin path -> source.
-CHECK_VENDORED = {
-    _VENDOR / "check.py": REPO_ROOT / "elohim_gate" / "check.py",
-    _VENDOR / "claim-ledger" / "instrument" / "claim_ledger.py":
-        SKILLS_DIR / "claim-ledger" / "instrument" / "claim_ledger.py",
-}
+#: The only file types the directory takes from an organisation that is not Verified.
+CHECK_ALLOWED = frozenset({".md", ".json", ".png"})
 
 sys.path.insert(0, str(REPO_ROOT))
 
@@ -128,10 +123,13 @@ def find_symlinks() -> list[Path]:
 def check_plugin_files() -> dict[Path, Path]:
     """Every file `plugins/elohim-check/` must hold, as plugin path -> source."""
     files = {rel: CHECK_SOURCE / rel for rel in relative_files(CHECK_SOURCE)}
-    clash = files.keys() & CHECK_VENDORED.keys()
-    if clash:
-        raise ValueError(f"both a source file and a copied one: {sorted(map(str, clash))}")
-    return {**files, **CHECK_VENDORED}
+    refused = [str(rel) for rel, src in files.items()
+               if rel.name != "LICENSE" and rel.suffix not in CHECK_ALLOWED
+               or src.read_bytes()[:2] == b"#!"]
+    if refused:
+        raise SystemExit("sync_adapters: the plugin directory refuses these files in "
+                         f"elohim-check: {', '.join(refused)}")
+    return files
 
 
 def assemble(files: dict[Path, Path], dst: Path) -> int:
