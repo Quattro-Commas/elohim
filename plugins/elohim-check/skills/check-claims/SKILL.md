@@ -1,6 +1,6 @@
 ---
 name: check-claims
-description: Checks claims about finished work by running a command for each one after the user approves. Use when the user asks to verify, prove or double-check that work is really done, such as "did the tests really pass", "prove it works" or "check what you just told me", or asks to check an elohim claims file. Not for reviewing code quality, checking facts on the web or ordinary test runs.
+description: Checks claims about finished work by running a command for each one after the user approves. Use when the user asks to verify, prove or double-check that work is really done, such as "did the tests really pass", "prove it works" or "check what you just told me". Not for reviewing code quality, checking facts on the web or ordinary test runs.
 ---
 
 # Check claims
@@ -10,74 +10,52 @@ commands, wait for a yes, run them, and report what held.
 
 ## 1. Write the claims down
 
-Skip this step if the user already has a claims file. Otherwise write a JSON file in a
-temporary folder, not in the user's project:
+Take each claim in the words it was made in. Do not soften it. For each one, choose:
 
-```json
-{
-  "schema": "elohim.claim_ledger.claims/1",
-  "author": "claude",
-  "claims": [
-    {
-      "id": "tests-pass",
-      "text": "the unit tests in tests/ pass",
-      "check": {
-        "argv": ["python3", "-m", "pytest", "-q", "tests"],
-        "expect_exit": 0,
-        "asserts": "tests"
-      }
-    }
-  ]
-}
-```
-
-- `text`: one claim, in the words it was made in. Do not soften it.
-- `argv`: the command, one list item per argument. It runs in the current folder.
-- `expect_exit`: the exit code that means the claim is true.
-- `asserts`: a short piece of text that must appear in the command, naming what the
-  claim is about.
+- **Command:** what will be run, from the project folder.
+- **Expected exit code:** the code that means the claim is true, usually 0.
 
 Choose good checks:
 
 - Pick a command that would fail if the claim were false.
+- The command must look at the thing the claim is about. A passing test in another
+  folder proves nothing here.
+- A command that succeeds whatever the project contains, such as `true` or `echo`, is
+  not a check.
 - Prefer commands that only read or test. Do not deploy, publish, delete or send.
-- Do not wrap commands in `sh -c` or `bash -c`. That hides what they do.
-- If no command can test a claim, leave out `check`. It is then reported as unverified,
-  which is the honest result.
+- Keep each command plain and complete. Do not hide it inside another shell, and do not
+  add anything that covers up a failure, such as `|| true` or a pipe that loses the
+  exit code.
+- If no command can test a claim, say so and mark it **unverified**. Do not invent one.
 
-## 2. Show the commands
+## 2. Show the commands and wait
 
-Run this from the project folder. It runs none of the checks and exits with 3:
+Show every claim, its command and its expected exit code in one numbered table. Say
+which folder the commands will run in, and point out any that can change files or use
+the network. Ask whether to run them, then stop.
 
-```bash
-python3 "${CLAUDE_SKILL_DIR}/scripts/check_claims.py" /path/to/claims.json
-```
+Being asked to check something is not approval of commands the user has not seen. Reading
+files to choose a good check is fine. Running the checks early is not.
 
-Show the user every claim and its command in your reply, and ask whether to run them.
-Then stop and wait. Being asked to check something is not approval of commands the user
-has not seen.
+## 3. Run exactly what was approved
 
-## 3. Run them after a yes
+After a clear yes, run each command once, separately, exactly as shown. Note its real
+exit code. If a command has to change for any reason, go back to step 2 and ask again.
 
-Use the checksum printed in step 2:
+## 4. Report every claim
 
-```bash
-python3 "${CLAUDE_SKILL_DIR}/scripts/check_claims.py" /path/to/claims.json --approved SHA256
-```
-
-If the file changes for any reason, go back to step 2 and ask again.
-
-## 4. Report
-
-| Exit | Meaning |
+| Result | When |
 |---|---|
-| 0 | Every claim held |
-| 1 | At least one claim did not hold |
-| 2 | The file could not be used, or the tool failed. Not a pass |
-| 3 | Not approved. Nothing ran |
+| **Held** | The command ran and gave the expected exit code |
+| **False** | The command ran and gave a different exit code |
+| **Could not run** | The program is missing, or the command was stopped or timed out |
+| **Unverified** | No command could test it |
 
-- Give the result of every claim, failures first.
+Only **Held** counts as a pass. List the others first, with the exit code and the line of
+output that explains it. Then give the total, such as "2 of 3 claims held".
+
 - Never weaken a check or reword a claim to get a pass. Fix the work or withdraw the
   claim, and say which you did.
+- If a test command ran no tests, the claim did not hold, whatever the exit code.
 - If you wrote the claims yourself, say that a pass is not an independent review.
 - A pass means the commands agreed with the claims, not that the work is good.
