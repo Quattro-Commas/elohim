@@ -42,6 +42,12 @@ The `elohim-check` plugin does the same job in a conversation. Claude ties each 
 a command, shows you the commands, waits for your yes and reports what held:
 
 ```
+/plugin install elohim-check@anthropic-plugin-directory
+```
+
+It is listed in Anthropic's plugin directory. To install it from this repository instead:
+
+```
 /plugin install elohim-check --marketplace Quattro-Commas/elohim
 ```
 
@@ -273,7 +279,7 @@ facts 25/25 verified, traps 6/6 hold, hygiene 0 findings
 verdict PASS
 ```
 
-The whole repository, every skill, five ways:
+The whole repository, every skill, six ways:
 
 ```bash
 python3 tests/test_all.py             # mirror, text lint, clean run, tamper
@@ -281,10 +287,10 @@ python3 tools/check_text.py           # shipped-text lint
 python3 tools/sync_adapters.py        # regenerate the derived plugin copies
 python3 tools/sync_adapters.py --check
 python3 tools/submit.py --check       # 10 distribution checks
-python3 -m pytest -q                  # the 355-test unit suite
+python3 -m pytest -q                  # the unit suite
 ```
 
-The first four need nothing installed. The fifth is the only command here
+The first five need nothing installed. The last is the only command here
 that reaches outside the standard library, and it needs `pytest==9.0.3`.
 
 `tests/test_all.py` is the real gate, and it ends in `ALL_SKILLS_PASS`. It
@@ -392,15 +398,20 @@ plugin marketplaces declared here: `.agents/plugins/` for Codex and
 tree as a wheel with an `elohim` console script. It is on PyPI as
 [`elohim-check`](https://pypi.org/project/elohim-check/).
 
-These skills are **not yet listed in the public agent-skill indexes.** An
+The `elohim-check` plugin **is listed in Anthropic's plugin directory**, as version
+0.2.1. On 2026-12-29 it was installed from there and from this repository's own
+marketplace, each into an empty Claude Code setup. Both installs worked and gave the
+same instructions.
+
+The gated skills are **not yet listed in the public agent-skill indexes.** An
 earlier version of this file claimed they were, which was a claim nobody had
 measured. Checked on 2026-09-30 against skills.sh: a request for this
 repository's `SKILL.md` returns a soft-404 within a kilobyte of the size a
 known-nonexistent path returns, while a genuinely indexed repository returns
 real content thirteen times larger. Citing a `200` here proves nothing, because
-the page is rendered client-side. The marketplace listings above are declared
-in this repository but have not been verified to resolve; until both are
-measured, treat "it is on an index" as unproven.
+the page is rendered client-side. The Codex marketplace listing above is declared
+in this repository but has not been verified to resolve; until both are
+measured, treat "it is on an index" as unproven for those skills.
 
 There is no hosted service, no account, and no telemetry. The gate is a local
 process you can read. One narrow exception: a static, read-only report of a

@@ -15,6 +15,7 @@ version, and no version is covered by a stability guarantee.
   Claude reads the results itself there; `elohim check` still decides without an AI.
   0.2.1 makes every check print its exit code. Claude Code shows nothing when `grep`,
   `diff` or `test` answers no, so in 0.2.0 a false claim could look like a pass.
+  0.2.1 has been in Anthropic's plugin directory since 2026-12-29.
 - **The `elohim` skill's description** no longer offers to verify any number. It
   checks its own ledger and says so. Its text also said sixteen facts where the ledger
   pins twenty-five.
