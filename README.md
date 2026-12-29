@@ -45,6 +45,17 @@ a command, shows you the commands, waits for your yes and reports what held:
 /plugin install elohim-check --marketplace Quattro-Commas/elohim
 ```
 
+In this example, a small sample project was made with two faults in it, and Claude was
+given a report saying the work was finished. After approval, it answered (shortened):
+
+> **1 of 3 claims held, so the work isn't finished as reported.**
+>
+> | Claim | Result | Exit code | Evidence |
+> |---|---|---|---|
+> | "All unit tests pass." | **False** | 1 (expected 0) | `AssertionError: 190 != 180`; 1 of 3 tests failed |
+> | "No TODO comments are left in cart.py." | **False** | 0 (expected 1) | `7:    # TODO: handle prices with a comma, such as "1,50"` |
+> | "The README says version 1.1.0." | **Held** | 0 (expected 0) | `3:Version 1.1.0` |
+
 It holds instructions and no code, so Claude reads the results itself. `elohim check`
 above decides from the exit codes without an AI.
 
