@@ -196,7 +196,8 @@ No account, no telemetry and no runtime dependencies. The project collects nothi
 
 Ask in [Discussions](https://github.com/Quattro-Commas/elohim/discussions) or
 [open an issue](https://github.com/Quattro-Commas/elohim/issues/new/choose).
-[Support](https://github.com/Quattro-Commas/elohim/blob/main/SUPPORT.md) says which one to pick, and covers paid help.
+[Support](https://github.com/Quattro-Commas/elohim/blob/main/SUPPORT.md) says which one to pick, and covers paid help. To reach the maintainer privately, use
+[LinkedIn](https://www.linkedin.com/in/kiliaan-vanvoorden-a6a708352/).
 
 AI wrote much of the code in this repository. Kiliaan Vanvoorden brings the ideas, the
 failures that started it and the testing, and he checks the checker.

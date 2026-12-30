@@ -12,7 +12,13 @@ One person maintains this project, so there is no guaranteed response time.
 Before you ask, run the newest version. The command line tool updates with
 `python3 -m pip install --upgrade elohim-check`.
 
+## Contact the maintainer
+
+For something that does not belong in public, message
+[Kiliaan Vanvoorden on LinkedIn](https://www.linkedin.com/in/kiliaan-vanvoorden-a6a708352/).
+Do not send security problems there: use the private route in [SECURITY.md](SECURITY.md).
+
 ## Paid help
 
-Integration help and a maintained, signed manifest are available as paid support. Start a
-discussion that says what you need, without confidential details.
+Integration help and a maintained, signed manifest are available as paid support. Send a
+message on LinkedIn that says what you need.
