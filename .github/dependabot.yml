@@ -4,3 +4,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+  # The development tools are pinned on purpose, so routine bumps stay off.
+  # Dependabot security updates ignore this limit and still open a pull request.
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0

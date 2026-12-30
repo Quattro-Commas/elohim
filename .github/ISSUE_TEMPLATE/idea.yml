@@ -1,0 +1,22 @@
+name: An idea
+description: Suggest something the project should do
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe a real case where this would have helped.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you change?
+    validations:
+      required: true
+  - type: textarea
+    id: failure
+    attributes:
+      label: How could it be wrong?
+      description: If it is a new check, name an input that should make it fail.

@@ -19,6 +19,12 @@ version, and no version is covered by a stability guarantee.
 - **The `elohim` skill's description** no longer offers to verify any number. It
   checks its own ledger and says so. Its text also said sixteen facts where the ledger
   pins twenty-five.
+- **The README** now starts with how to install and use the tool. The reference text for
+  the numerical gate moved to `docs/GUIDE.md`.
+- **The security policy** said nothing here executes untrusted input. `elohim check` runs
+  the commands in the file it is given, and the policy now says so.
+- **Added** a privacy notice, a support page, a citation file, a pull request template, and
+  issue forms for the plugin and for ideas.
 - **Usernames removed** from the `pay-signal` corpus. The instrument never read them,
   and no measurement moved.
 
