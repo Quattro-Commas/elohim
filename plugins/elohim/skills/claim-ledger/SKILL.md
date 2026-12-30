@@ -10,7 +10,7 @@ description: >-
   that can be run and can fail, and reports the ones that are unverified,
   refuted by their own check, or evidenced by a command that looked at nothing.
   Does NOT judge whether the work is any good, and does NOT check prose.
-license: MIT
+license: PolyForm-Noncommercial-1.0.0
 compatibility: linux, macos, windows
 metadata:
   author: BoozeLee

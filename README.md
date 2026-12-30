@@ -6,7 +6,7 @@
   <a href="https://github.com/Quattro-Commas/elohim/actions/workflows/ci.yml"><img src="https://github.com/Quattro-Commas/elohim/actions/workflows/ci.yml/badge.svg" alt="Core CI status"></a>
   <a href="https://pypi.org/project/elohim-check/"><img src="https://img.shields.io/pypi/v/elohim-check" alt="Latest version on PyPI"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10+-blue.svg" alt="Python 3.10 or newer"></a>
-  <a href="https://github.com/Quattro-Commas/elohim/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
+  <a href="https://github.com/Quattro-Commas/elohim/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue.svg" alt="PolyForm Noncommercial license"></a>
 </p>
 
 # Elohim
@@ -14,7 +14,8 @@
 AI agents sometimes say work is finished when it isn't. Elohim ties each claim to a
 command that could prove it wrong, runs it, and shows you which claims held.
 
-It is free, open source and runs on your own computer.
+It is free for noncommercial use, its source is public, and it runs on your own computer.
+Commercial use needs [permission](#license).
 
 ## Start here
 
@@ -202,4 +203,14 @@ Ask in [Discussions](https://github.com/Quattro-Commas/elohim/discussions) or
 AI wrote much of the code in this repository. Kiliaan Vanvoorden brings the ideas, the
 failures that started it and the testing, and he checks the checker.
 
-[MIT license](https://github.com/Quattro-Commas/elohim/blob/main/LICENSE). You may use it commercially.
+## License
+
+[PolyForm Noncommercial 1.0.0](https://github.com/Quattro-Commas/elohim/blob/main/LICENSE). You may use, change and share
+Elohim for any noncommercial purpose. The license also allows use by charities, schools,
+public research organisations and government institutions.
+
+**For commercial use, contact me first** on [LinkedIn](https://www.linkedin.com/in/kiliaan-vanvoorden-a6a708352/).
+
+Two things stay under the MIT license: the `elohim-check` plugin for Claude Code, which has
+[its own license file](https://github.com/Quattro-Commas/elohim/blob/main/plugins/elohim-check/LICENSE), and every
+version published before this change, including 0.5.0 on PyPI.

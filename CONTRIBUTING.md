@@ -3,6 +3,12 @@
 Every claim in this repository is a pinned measurement. Adding one means
 adding a check that can fail, not adding a sentence.
 
+## License of contributions
+
+By sending a contribution, you confirm that you may share it, and you allow Kiliaan
+Vanvoorden to publish it under this repository's [license](LICENSE) and to license it to
+others commercially.
+
 ## Run the gates before you push
 
 ```bash

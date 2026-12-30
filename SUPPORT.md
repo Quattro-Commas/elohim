@@ -18,6 +18,11 @@ For something that does not belong in public, message
 [Kiliaan Vanvoorden on LinkedIn](https://www.linkedin.com/in/kiliaan-vanvoorden-a6a708352/).
 Do not send security problems there: use the private route in [SECURITY.md](SECURITY.md).
 
+## Commercial use
+
+The [license](LICENSE) covers noncommercial use. To use Elohim commercially, message the
+maintainer on LinkedIn first and say what you want to use it for.
+
 ## Paid help
 
 Integration help and a maintained, signed manifest are available as paid support. Send a

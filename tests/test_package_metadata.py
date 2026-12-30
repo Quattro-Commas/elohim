@@ -143,7 +143,7 @@ def test_keywords_stay_within_pypis_limit_of_five():
 def test_the_readme_and_license_are_declared():
     """PyPI renders the long description from `readme`; without it the page is
     a summary and a classifier list."""
-    for field, what in (("readme", "README.md"), ("license", "MIT")):
+    for field, what in (("readme", "README.md"), ("license", "license")):
         assert re.search(rf"^{field}\s*=", _text(), re.MULTILINE), (
             f"[project] declares no `{field}`, so the PyPI page has no {what}"
         )

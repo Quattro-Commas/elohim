@@ -8,6 +8,9 @@ version, and no version is covered by a stability guarantee.
 
 ## Unreleased
 
+- **The license is now PolyForm Noncommercial 1.0.0** instead of MIT. Noncommercial use,
+  changes and sharing stay free. Commercial use needs permission. The `elohim-check` plugin
+  stays MIT, and so does every version published before this change, including 0.5.0.
 - **A second Claude Code plugin, `elohim-check`.** It checks your own claims: Claude
   ties each one to a command, shows you the commands, and runs them after you approve.
   Version 0.1.0 carried a copy of this repository's checker. Anthropic's directory takes

@@ -1,7 +1,7 @@
 ---
 name: reproducibility
 description: Use when a number this repository pins might mean something different on a different Python, when a gate result is suspected of depending on the interpreter rather than on the mathematics, or before trusting any cross-machine comparison of an instrument's output. Classifies every sibling instrument's shard into the interpreter class it was measured under and fails when one falls outside the pinned table. Stdlib-only Python 3.10+, no network, no build step.
-license: MIT
+license: PolyForm-Noncommercial-1.0.0
 compatibility: linux, macos, windows
 metadata:
   author: BoozeLee
