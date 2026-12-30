@@ -9,10 +9,13 @@ version, and no version is covered by a stability guarantee.
 ## Unreleased
 
 - **A second Claude Code plugin, `elohim-check`.** It checks your own claims: Claude
-  writes each one down with a command, shows you the commands, and runs them after you
-  approve. The checker inside it is a byte-identical copy of the one in this
-  repository, held to that by `tools/sync_adapters.py --check`. The `elohim` plugin
-  could not do this, because `claim-ledger` reads `FAIL` on any file but its own.
+  ties each one to a command, shows you the commands, and runs them after you approve.
+  Version 0.1.0 carried a copy of this repository's checker. Anthropic's directory takes
+  scripts only from Verified organisations, so 0.2.0 holds instructions and no code.
+  Claude reads the results itself there; `elohim check` still decides without an AI.
+  0.2.1 makes every check print its exit code. Claude Code shows nothing when `grep`,
+  `diff` or `test` answers no, so in 0.2.0 a false claim could look like a pass.
+  0.2.1 has been in Anthropic's plugin directory since 2026-12-29.
 - **The `elohim` skill's description** no longer offers to verify any number. It
   checks its own ledger and says so. Its text also said sixteen facts where the ledger
   pins twenty-five.
@@ -958,8 +961,7 @@ pinned facts and 31 independently re-derived traps.
   unpinned and reported as noise instead.
 - `main` is not branch-protected. Review the diff.
 
-[Unreleased]: https://github.com/Quattro-Commas/elohim/compare/ff4f9a7...HEAD
-[0.4.0]: https://github.com/BoozeLee/elohim/compare/2b0a077...ff4f9a7
-[0.3.0]: https://github.com/BoozeLee/elohim/compare/v0.2.0...2b0a077
-[0.2.0]: https://github.com/BoozeLee/elohim/compare/afb61a3...v0.2.0
-[0.1.0]: https://github.com/BoozeLee/elohim/releases/tag/v0.1.0
+Releases up to 0.4.0 were made in an earlier repository that is not public, so their
+version headings have no comparison link.
+
+[Unreleased]: https://github.com/Quattro-Commas/elohim/commits/main
