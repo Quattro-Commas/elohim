@@ -29,7 +29,7 @@ inputs:
 
 outputs:
   verdict:
-    description: "PASS or FAIL. Empty when the claims file could not be used."
+    description: "PASS when every claim held. Empty when the step fails, because GitHub does not pass on the outputs of a failed action: read the step's outcome instead."
     value: ${{ steps.check.outputs.verdict }}
 
 runs:
@@ -58,8 +58,5 @@ runs:
         python3 -I -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from elohim_gate.cli import main; sys.exit(main())' \
           "$ELOHIM_HOME" check ${options[@]+"${options[@]}"} -- "$ELOHIM_CLAIMS"
         code=$?
-        case "$code" in
-          0) echo "verdict=PASS" >> "$GITHUB_OUTPUT" ;;
-          1) echo "verdict=FAIL" >> "$GITHUB_OUTPUT" ;;
-        esac
+        if [ "$code" = 0 ]; then echo "verdict=PASS" >> "$GITHUB_OUTPUT"; fi
         exit "$code"

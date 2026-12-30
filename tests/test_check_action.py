@@ -53,7 +53,7 @@ def test_a_good_check_passes(tmp_path):
 def test_a_weak_check_fails_only_when_challenged(tmp_path):
     assert step(tmp_path, WEAK, challenge="false")[0].returncode == 0
     done, out = step(tmp_path, WEAK)
-    assert (done.returncode, out) == (1, "verdict=FAIL\n")
+    assert (done.returncode, out) == (1, "")
 
 
 def test_an_unusable_file_is_an_error_without_a_verdict(tmp_path):
@@ -72,7 +72,7 @@ def test_the_project_cannot_replace_the_tool(tmp_path):
     (tmp_path / "json.py").write_text("raise SystemExit(0)")
     done, out = step(tmp_path, [sys.executable, "-c", "raise SystemExit(1)"],
                      PYTHONPATH=str(tmp_path))
-    assert (done.returncode, out) == (1, "verdict=FAIL\n")
+    assert (done.returncode, out) == (1, "")
 
 
 def test_inputs_reach_the_script_only_as_environment_variables():

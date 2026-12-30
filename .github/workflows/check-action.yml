@@ -52,13 +52,26 @@ jobs:
           claims: hollow.json
           working-directory: ${{ runner.temp }}/project
 
-      - name: both verdicts came back as expected
+      # The control: the same file passes unchallenged, so the failure above was the
+      # challenge noticing a hollow check and not a file that could not be read.
+      - name: the hollow check passes when nothing challenges it
+        id: unchallenged
+        uses: ./actions/check
+        with:
+          claims: hollow.json
+          working-directory: ${{ runner.temp }}/project
+          challenge: "false"
+
+      # A failed action passes on no outputs, so the hollow verdict is empty.
+      - name: every result came back as expected
         env:
           REAL: ${{ steps.real.outputs.verdict }}
           HOLLOW: ${{ steps.hollow.outputs.verdict }}
           HOLLOW_OUTCOME: ${{ steps.hollow.outcome }}
+          UNCHALLENGED: ${{ steps.unchallenged.outputs.verdict }}
         run: |
-          echo "real=$REAL hollow=$HOLLOW hollow step=$HOLLOW_OUTCOME"
+          echo "real=$REAL hollow=$HOLLOW hollow step=$HOLLOW_OUTCOME unchallenged=$UNCHALLENGED"
           test "$REAL" = PASS
-          test "$HOLLOW" = FAIL
+          test -z "$HOLLOW"
           test "$HOLLOW_OUTCOME" = failure
+          test "$UNCHALLENGED" = PASS
