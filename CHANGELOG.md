@@ -15,6 +15,10 @@ version, and no version is covered by a stability guarantee.
   project to a temporary folder, breaks what the claim is about, and runs the check again.
   A check that does not notice makes its claim `unproven`. Say what to break with `about`
   (Python files, automatic) or `breaks` (any text file, exact).
+- **`elohim check` refuses a shell command that can hide a failure**, such as
+  `sh -c "tests | tail"`. A claims file that used one now fails with `hidden_failure`.
+- **A pass without `--challenge` says the checks were never seen to fail**, and the JSON
+  result has `seen_to_fail` for each claim.
 - **`elohim draft session.jsonl`** drafts a claims file from a Claude Code session record.
   It reads recorded commands and does not interpret prose: every sentence of the last
   message becomes a claim without a check, which fails until a person deals with it.

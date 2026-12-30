@@ -25,6 +25,20 @@ with the [README](../README.md).
   either, so `pip install` moves code and never resolves a package the gate could
   have been tampered with.
 
+## Commands that hide a failure
+
+`elohim check` refuses a shell command that can pass while the thing it runs fails. The
+result is `hidden_failure`, and the note says why.
+
+| Refused | Use instead |
+|---|---|
+| `sh -c "tests \| tail"` | `bash -o pipefail -c "tests \| tail"`, or only `tests` |
+| `sh -c "tests \|\| true"` | `tests` |
+| `sh -c "tests; echo done"` | `sh -c "tests && echo done"` |
+
+It reads the text of the command and nothing else, so it does not see a pipe inside a script
+file such as `./check.sh`. `--challenge` can still find that.
+
 ## Challenge a check
 
 `elohim check --challenge` runs every claim as usual. For each one that reproduced, it copies
@@ -39,7 +53,7 @@ the project to a temporary folder, applies one break at a time, and runs the sam
 Only `reproduced` counts as a pass.
 
 - **`breaks`** are written by a person. `find` must occur exactly once, and all of them must be
-  noticed.
+  noticed. A break may not only make a Python file unreadable, because any import notices that.
 - **`about`** lists Python files. Comparisons, arithmetic, `and`/`or`, numbers, true/false and
   return values are changed, at most 20 per claim (`--max-breaks`). Some changes make no
   difference to behaviour, so one noticed break is enough, and the missed ones are listed.
