@@ -25,6 +25,8 @@ version, and no version is covered by a stability guarantee.
 - **`elohim draft session.jsonl`** drafts a claims file from a Claude Code session record.
   It reads recorded commands and does not interpret prose: every sentence of the last
   message becomes a claim without a check, which fails until a person deals with it.
+- **`elohim check --json`** names its format, `elohim.check/1`, and gives each claim's command.
+- **`elohim --help`** now mentions `check` and `draft`.
 - **`actions/check`**, a CI step that runs both. It installs and downloads nothing.
 - **`benchmark/`**, fifteen claims with known answers, two of which `--challenge` gets wrong.
 - **A second Claude Code plugin, `elohim-check`.** It checks your own claims: Claude

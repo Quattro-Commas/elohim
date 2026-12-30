@@ -135,3 +135,13 @@ def test_the_check_cache_is_temporary(tmp_path):
     assert run(tmp_path, claims(tmp_path, READS, show), **CACHES).returncode == 0
     assert not Path((tmp_path / "where").read_text(encoding="utf-8")).exists()
     assert not (tmp_path / "__pycache__").exists()
+
+
+@pytest.mark.parametrize("flag", ["--help", "-h"])
+def test_the_main_help_names_the_other_commands(tmp_path, flag):
+    done = subprocess.run(
+        [PY, "-c", "import sys; from elohim_gate.cli import main; sys.exit(main())", flag],
+        cwd=tmp_path, capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(ROOT)})
+    assert done.returncode == 0
+    assert "elohim check" in done.stdout and "elohim draft" in done.stdout
+    assert "--all" in done.stdout, "the gate's own options are still listed"
