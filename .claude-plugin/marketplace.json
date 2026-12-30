@@ -1,5 +1,6 @@
 {
   "name": "elohim",
+  "description": "Plugins that check claims: what Claude says it did, and numbers that must not drift.",
   "owner": {
     "name": "BoozeLee"
   },

@@ -141,7 +141,8 @@ disk, and it was right when written. It is false now.** It claimed `main` and
 `origin/main` had diverged by 6 local-only and 7 remote-only commits, that the
 trees differed, and — the reason it was marked *blocking* — that a force-push
 would delete a security hardening commit, because local was missing
-`.github/dependabot.yml`, `.github/workflows/codeql.yml` and `CODEOWNERS`.
+`.github/dependabot.yml` and `CODEOWNERS`. (`.github/workflows/codeql.yml` was the
+third until 2026-12-28, when GitHub's own CodeQL setup replaced it.)
 
 Measured 2026-10-04 on `main` at `f1f790d`:
 

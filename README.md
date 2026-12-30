@@ -1,5 +1,4 @@
 [![CI](https://github.com/Quattro-Commas/elohim/actions/workflows/ci.yml/badge.svg)](https://github.com/Quattro-Commas/elohim/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/Quattro-Commas/elohim/actions/workflows/codeql.yml/badge.svg)](https://github.com/Quattro-Commas/elohim/actions/workflows/codeql.yml)
 [![PyPI](https://img.shields.io/pypi/v/elohim-check)](https://pypi.org/project/elohim-check/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
@@ -36,6 +35,35 @@ A claim without a check fails, and so does a check that looks at nothing, such a
 `true` or `echo`. The command runs whatever the file says, so read a file you did
 not write first. It shows that the checks agree with the claims, not that the work
 is good.
+
+## Use it inside Claude Code
+
+The `elohim-check` plugin does the same job in a conversation. Claude ties each claim to
+a command, shows you the commands, waits for your yes and reports what held:
+
+```
+/plugin install elohim-check@anthropic-plugin-directory
+```
+
+It is listed in Anthropic's plugin directory. To install it from this repository instead:
+
+```
+/plugin install elohim-check --marketplace Quattro-Commas/elohim
+```
+
+In this example, a small sample project was made with two faults in it, and Claude was
+given a report saying the work was finished. After approval, it answered (shortened):
+
+> **1 of 3 claims held, so the work isn't finished as reported.**
+>
+> | Claim | Result | Exit code | Evidence |
+> |---|---|---|---|
+> | "All unit tests pass." | **False** | 1 (expected 0) | `AssertionError: 190 != 180`; 1 of 3 tests failed |
+> | "No TODO comments are left in cart.py." | **False** | 0 (expected 1) | `7:    # TODO: handle prices with a comma, such as "1,50"` |
+> | "The README says version 1.1.0." | **Held** | 0 (expected 0) | `3:Version 1.1.0` |
+
+It holds instructions and no code, so Claude reads the results itself. `elohim check`
+above decides from the exit codes without an AI.
 
 ## How the gate itself works
 
@@ -251,7 +279,7 @@ facts 25/25 verified, traps 6/6 hold, hygiene 0 findings
 verdict PASS
 ```
 
-The whole repository, every skill, five ways:
+The whole repository, every skill, six ways:
 
 ```bash
 python3 tests/test_all.py             # mirror, text lint, clean run, tamper
@@ -259,10 +287,10 @@ python3 tools/check_text.py           # shipped-text lint
 python3 tools/sync_adapters.py        # regenerate the derived plugin copies
 python3 tools/sync_adapters.py --check
 python3 tools/submit.py --check       # 10 distribution checks
-python3 -m pytest -q                  # the 355-test unit suite
+python3 -m pytest -q                  # the unit suite
 ```
 
-The first four need nothing installed. The fifth is the only command here
+The first five need nothing installed. The last is the only command here
 that reaches outside the standard library, and it needs `pytest==9.0.3`.
 
 `tests/test_all.py` is the real gate, and it ends in `ALL_SKILLS_PASS`. It
@@ -338,6 +366,7 @@ gates byte-for-byte as they shipped.
 ```
 skills/elohim-harness/     shared gate: harness_run.py, check_hygiene.py, contract.md
 skills/<skill>/            SKILL.md, ledger.json, backlog.json, instrument/, references/
+plugins/elohim-check/      Claude Code plugin that checks your own claims
 plugins/elohim/            marketplace plugin, its skills/ is a byte-identical copy
 adapters/opencode/         optional opencode plugin: exports ELOHIM_SCRIPT, re-checks on idle
 tools/                     mirror sync, installer, text lint, distribution checks
@@ -369,15 +398,20 @@ plugin marketplaces declared here: `.agents/plugins/` for Codex and
 tree as a wheel with an `elohim` console script. It is on PyPI as
 [`elohim-check`](https://pypi.org/project/elohim-check/).
 
-These skills are **not yet listed in the public agent-skill indexes.** An
+The `elohim-check` plugin **is listed in Anthropic's plugin directory**, as version
+0.2.1. On 2026-12-29 it was installed from there and from this repository's own
+marketplace, each into an empty Claude Code setup. Both installs worked and gave the
+same instructions.
+
+The gated skills are **not yet listed in the public agent-skill indexes.** An
 earlier version of this file claimed they were, which was a claim nobody had
 measured. Checked on 2026-09-30 against skills.sh: a request for this
 repository's `SKILL.md` returns a soft-404 within a kilobyte of the size a
 known-nonexistent path returns, while a genuinely indexed repository returns
 real content thirteen times larger. Citing a `200` here proves nothing, because
-the page is rendered client-side. The marketplace listings above are declared
-in this repository but have not been verified to resolve; until both are
-measured, treat "it is on an index" as unproven.
+the page is rendered client-side. The Codex marketplace listing above is declared
+in this repository but has not been verified to resolve; until both are
+measured, treat "it is on an index" as unproven for those skills.
 
 There is no hosted service, no account, and no telemetry. The gate is a local
 process you can read. One narrow exception: a static, read-only report of a

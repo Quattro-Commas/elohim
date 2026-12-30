@@ -52,7 +52,6 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 #: stops being true and this fails.
 HARDENING_FILES = (
     ".github/dependabot.yml",
-    ".github/workflows/codeql.yml",
     "CODEOWNERS",
 )
 

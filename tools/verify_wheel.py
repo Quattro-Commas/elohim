@@ -617,11 +617,12 @@ def _rebuild_from_sdist(sdist: Path, out: Path) -> Path:
     with tarfile.open(sdist) as tf:
         try:
             tf.extractall(tree, filter="data")
-        except TypeError:
+        except TypeError as exc:
             # `filter` arrived in 3.12 and was backported to late 3.10 patches.
-            # This repository's floor is 3.10, and on an earlier 3.10 patch the
-            # keyword does not exist and the pre-3.12 behaviour is all there is.
-            tf.extractall(tree)
+            # Without it an archive can write outside `tree`, so an older patch
+            # is refused rather than unpacked unsafely.
+            raise Refusal("this Python cannot unpack an archive safely; use a "
+                          "newer patch release of 3.10 or later") from exc
 
     roots = [p for p in sorted(tree.iterdir()) if p.is_dir()]
     if len(roots) != 1:
