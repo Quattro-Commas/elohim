@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "elohim"
 version = "0.4.0"
-description = "A gate for numerical claims: every published number pinned to a checksum, instrument tampering caught before a result is trusted."
+description = "Run the command behind every claim, and find out whether it could have failed. For developers, CI and AI agents. No dependencies."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"

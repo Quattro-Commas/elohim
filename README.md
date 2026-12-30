@@ -77,6 +77,46 @@ Install `elohim-check`, not [`elohim`](https://pypi.org/project/elohim/). The ol
 stopped at 0.4.0 and has no `check` command. Both install the same `elohim` command, so
 install only one of them.
 
+### Could the check have failed?
+
+A check can pass because the claim is true, or because it would have passed anyway. Say what
+the claim is about, and `--challenge` breaks that in a temporary copy and runs the check again:
+
+```json
+"check": {
+  "argv": ["python3", "-m", "pytest", "-q", "tests/test_cart.py"],
+  "expect_exit": 0,
+  "about": ["cart.py"]
+}
+```
+
+```
+$ elohim check --challenge claims.json
+FAIL  the discount is tested
+      unproven: the check passes, but it missed a break it should have noticed
+      noticed 0 of 5 breaks
+```
+
+`about` breaks Python files automatically. For anything else, write the break yourself:
+`"breaks": [{"file": "app.conf", "find": "timeout = 30", "replace": "timeout = 31"}]`.
+[The guide](https://github.com/Quattro-Commas/elohim/blob/main/docs/GUIDE.md#challenge-a-check) has the rules and the limits. This is not in a
+published release yet.
+
+### Run it in CI
+
+```yaml
+permissions:
+  contents: read
+steps:
+  - uses: actions/checkout@v7
+  - uses: Quattro-Commas/elohim/actions/check@COMMIT_SHA
+    with:
+      claims: claims.json
+```
+
+Replace `COMMIT_SHA` with a full commit ID of this repository. The step runs the commands in
+the claims file, so use it with `pull_request`, never with `pull_request_target`.
+
 ## What a pass means
 
 A pass means the commands agreed with the claims. It does not mean the work is good, or

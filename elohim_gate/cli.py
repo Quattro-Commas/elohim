@@ -55,6 +55,10 @@ def main() -> int:
         from elohim_gate import check
 
         return check.main(sys.argv[2:], runner.parents[2])
+    if sys.argv[1:2] == ["draft"]:
+        from elohim_gate import draft
+
+        return draft.main(sys.argv[2:])
     if str(_PKG_ROOT) not in sys.path:
         sys.path.insert(0, str(_PKG_ROOT))
     # The program name is passed in, not achieved by editing sys.argv.

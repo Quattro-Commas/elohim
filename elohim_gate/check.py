@@ -45,6 +45,8 @@ MEANING = {
     "off_scope_check": "the check does not mention what the claim is about",
     "check_never_ran": "the check could not run",
     "no_expectation": "the claim does not say which exit code it expects",
+    "unproven": "the check passes, but it missed a break it should have noticed",
+    "not_tested": "the check passes, but nothing shows it could have failed",
 }
 
 
@@ -93,6 +95,13 @@ def main(argv: list[str], skills: Path) -> int:
     ap.add_argument("--show", action="store_true",
                     help="print the claims and their commands, run nothing")
     ap.add_argument("--example", action="store_true", help="print a claims file to start from")
+    ap.add_argument("--challenge", action="store_true",
+                    help="also break what each claim is about, in a temporary copy, and "
+                         "fail claims whose check does not notice")
+    ap.add_argument("--strict", action="store_true",
+                    help="with --challenge, an automatic break that is missed also fails")
+    ap.add_argument("--max-breaks", type=int, default=20, metavar="N",
+                    help="automatic breaks per claim (default 20)")
     ap.add_argument("--json", action="store_true", help="machine-readable result")
     args = ap.parse_args(argv)
 
@@ -101,6 +110,11 @@ def main(argv: list[str], skills: Path) -> int:
         return 0
     if not args.claims:
         ap.error("give a claims file, or --example to see one")
+
+    if args.max_breaks < 1:
+        ap.error("--max-breaks needs a number of 1 or more")
+    if args.strict and not args.challenge:
+        ap.error("--strict only means something with --challenge")
 
     path = Path(args.claims).resolve()
     try:
@@ -121,6 +135,16 @@ def main(argv: list[str], skills: Path) -> int:
 
     m = _load_instrument(skills).measure(path, Path.cwd())
     rows = m["rows"]
+    tested: list[dict | None] = [None] * len(rows)
+    if args.challenge:
+        from elohim_gate.challenge import challenge
+
+        for i, (claim, row) in enumerate(zip(doc["claims"], rows)):
+            if row["class"] != "reproduced":
+                continue
+            tested[i] = challenge(claim, Path.cwd(), limit=args.max_breaks, strict=args.strict)
+            if tested[i]["result"] != "proven":
+                row["class"] = tested[i]["result"]
     # Decided on the rows, not on the instrument's `verdict_ok`, which does not
     # count a check that names no expected exit code.
     held = sum(1 for row in rows if row["class"] == "reproduced")
@@ -134,22 +158,35 @@ def main(argv: list[str], skills: Path) -> int:
             "self_authored": m["self_authored"],
             "claims": [
                 {"id": c["id"], "text": c["text"], "result": r["class"],
-                 "expected_exit": r["expect_exit"], "actual_exit": r["actual_exit"]}
-                for c, r in zip(doc["claims"], rows)
+                 "expected_exit": r["expect_exit"], "actual_exit": r["actual_exit"],
+                 **({"challenge": t} if t else {})}
+                for c, r, t in zip(doc["claims"], rows, tested)
             ],
             "warnings": m["warnings"],
         }, indent=2))
         return 0 if ok else 1
 
-    for claim, row in zip(doc["claims"], rows):
+    for claim, row, test in zip(doc["claims"], rows, tested):
         mark = "ok  " if row["class"] == "reproduced" else "FAIL"
         print("%s  %s" % (mark, claim["text"]))
         if row["class"] != "reproduced":
             print("      %s: %s" % (row["class"], MEANING.get(row["class"], "")))
+        if test:
+            total = test["caught"] + len(test["missed"]) + len(test["no_answer"])
+            if total:
+                print("      noticed %d of %d breaks" % (test["caught"], total))
+            for what in test["missed"]:
+                print("      missed: %s" % what)
+            for what in test["no_answer"]:
+                print("      no answer: %s" % what)
+            if test["reason"]:
+                print("      %s" % test["reason"])
     for warning in m["warnings"]:
         print("note  %s" % warning)
     if m["self_authored"]:
         print("FAIL  these claims were written by the run being judged")
     print("\n%d of %d claims reproduced\nverdict %s" % (held, len(rows), "PASS" if ok else "FAIL"))
+    if args.challenge and ok:
+        print("Every check also noticed when what it checks was broken.")
     print("This says the checks agree with the claims, not that the work is good.")
     return 0 if ok else 1

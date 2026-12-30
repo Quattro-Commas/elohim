@@ -1,0 +1,65 @@
+name: "Elohim check"
+description: "Run the check behind every claim in a file, and fail claims whose check could not have noticed a fault."
+author: "BoozeLee"
+
+# This runs the commands in the claims file. On a pull request from a fork that
+# file comes from a stranger, so use it with `pull_request`, never with
+# `pull_request_target`, and give the job read-only permissions and no secrets.
+#
+# Nothing is installed and nothing is downloaded: the tool runs from this action's
+# own checkout, so pinning the action to a commit pins the tool as well.
+
+inputs:
+  claims:
+    description: "Path to the claims file, from the working directory."
+    required: false
+    default: "claims.json"
+  working-directory:
+    description: "The project folder the commands run in."
+    required: false
+    default: "."
+  challenge:
+    description: "Also break what each claim is about, in a copy, and fail checks that miss it."
+    required: false
+    default: "true"
+  strict:
+    description: "Fail on any missed automatic break, not only when all of them are missed."
+    required: false
+    default: "false"
+
+outputs:
+  verdict:
+    description: "PASS or FAIL. Empty when the claims file could not be used."
+    value: ${{ steps.check.outputs.verdict }}
+
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        ELOHIM_CLAIMS: ${{ inputs.claims }}
+        ELOHIM_CHALLENGE: ${{ inputs.challenge }}
+        ELOHIM_STRICT: ${{ inputs.strict }}
+        ELOHIM_HOME: ${{ github.action_path }}/../..
+      run: |
+        set -uo pipefail
+        for value in "$ELOHIM_CHALLENGE" "$ELOHIM_STRICT"; do
+          case "$value" in
+            true|false) ;;
+            *) echo "::error::challenge and strict must be true or false"; exit 2 ;;
+          esac
+        done
+        options=()
+        if [ "$ELOHIM_CHALLENGE" = true ]; then options+=(--challenge); fi
+        if [ "$ELOHIM_STRICT" = true ]; then options+=(--strict); fi
+        # -I keeps this repository's own files from being imported as the tool's.
+        python3 -I -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from elohim_gate.cli import main; sys.exit(main())' \
+          "$ELOHIM_HOME" check ${options[@]+"${options[@]}"} -- "$ELOHIM_CLAIMS"
+        code=$?
+        case "$code" in
+          0) echo "verdict=PASS" >> "$GITHUB_OUTPUT" ;;
+          1) echo "verdict=FAIL" >> "$GITHUB_OUTPUT" ;;
+        esac
+        exit "$code"
