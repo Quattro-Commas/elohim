@@ -11,6 +11,15 @@ version, and no version is covered by a stability guarantee.
 - **The license is now PolyForm Noncommercial 1.0.0** instead of MIT. Noncommercial use,
   changes and sharing stay free. Commercial use needs permission. The `elohim-check` plugin
   stays MIT, and so does every version published before this change, including 0.5.0.
+- **`elohim check --challenge`** asks whether a check could have failed. It copies the
+  project to a temporary folder, breaks what the claim is about, and runs the check again.
+  A check that does not notice makes its claim `unproven`. Say what to break with `about`
+  (Python files, automatic) or `breaks` (any text file, exact).
+- **`elohim draft session.jsonl`** drafts a claims file from a Claude Code session record.
+  It reads recorded commands and does not interpret prose: every sentence of the last
+  message becomes a claim without a check, which fails until a person deals with it.
+- **`actions/check`**, a CI step that runs both. It installs and downloads nothing.
+- **`benchmark/`**, fifteen claims with known answers, two of which `--challenge` gets wrong.
 - **A second Claude Code plugin, `elohim-check`.** It checks your own claims: Claude
   ties each one to a command, shows you the commands, and runs them after you approve.
   Version 0.1.0 carried a copy of this repository's checker. Anthropic's directory takes
