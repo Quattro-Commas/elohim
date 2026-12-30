@@ -19,6 +19,9 @@ version, and no version is covered by a stability guarantee.
   `sh -c "tests | tail"`. A claims file that used one now fails with `hidden_failure`.
 - **A pass without `--challenge` says the checks were never seen to fail**, and the JSON
   result has `seen_to_fail` for each claim.
+- **`elohim check` gives every check its own empty Python cache.** Python could run a saved
+  copy of old code when a file kept its size and changed within the same second, so a test
+  that should have failed could pass. Checks that import a lot of code start more slowly.
 - **`elohim draft session.jsonl`** drafts a claims file from a Claude Code session record.
   It reads recorded commands and does not interpret prose: every sentence of the last
   message becomes a claim without a check, which fails until a person deals with it.

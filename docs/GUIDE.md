@@ -39,6 +39,15 @@ result is `hidden_failure`, and the note says why.
 It reads the text of the command and nothing else, so it does not see a pipe inside a script
 file such as `./check.sh`. `--challenge` can still find that.
 
+## Old copies of Python code
+
+Python keeps compiled copies of your code. When a file keeps its size and changes within the
+same second, Python can run the old copy. `elohim check` therefore gives every check an empty
+cache of its own, and removes it afterwards. The first import of large packages is slower.
+
+This works through the setting `PYTHONPYCACHEPREFIX`. A check that ignores Python's settings,
+such as `python3 -I` or a tool that clears the environment, still uses the normal cache.
+
 ## Challenge a check
 
 `elohim check --challenge` runs every claim as usual. For each one that reproduced, it copies

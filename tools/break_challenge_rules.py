@@ -40,6 +40,8 @@ RULES = [
     ("a refused command fails its claim", CHECK, 'row["class"] = weak[0]', "pass"),
     ("a break may not only be a syntax error", CHALLENGE, "and _parses(source) and not _parses(broken)", "and False"),
     ("a pass admits it was never seen to fail", CHECK, "if ok and not args.challenge:", "if False:"),
+    ("a stale Python cache is not used", CHECK, "os.environ[name] = empty", "pass"),
+    ("every check has its own cache", CHECK, "os.environ[name] = empty", "os.environ[name] = os.path.join(os.getcwd(), 'shared')"),
     ("the last run counts", DRAFT, "latest[argv] = failed", "latest.setdefault(argv, failed) if not failed else None"),
     ("shell commands are not used", DRAFT, "if any(c in SHELL for c in command.strip()):", "if False:"),
     ("a sentence never gets a check", DRAFT, '"check": None}', '"check": {"argv": ["true"], "expect_exit": 0}}'),

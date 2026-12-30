@@ -17,8 +17,10 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import os
 import shlex
 import sys
+import tempfile
 from pathlib import Path
 
 from elohim_gate import shell
@@ -62,7 +64,32 @@ def _load_instrument(skills: Path):
     spec = importlib.util.spec_from_file_location("elohim_claim_ledger", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    module.run_check = _with_own_cache(module.run_check)  # the instrument itself is pinned
     return module
+
+
+def _with_own_cache(run_check):
+    """Give every check an empty Python cache of its own.
+
+    Python trusts a cached .pyc when the source has the same size and whole-second
+    mtime. After an edit of one digit within that second, a check would run the old
+    code and agree with a claim that is no longer true.
+    """
+    name = "PYTHONPYCACHEPREFIX"
+
+    def run(argv: list[str], cwd: Path) -> dict:
+        before = os.environ.get(name)
+        with tempfile.TemporaryDirectory(prefix="elohim-cache-",
+                                         ignore_cleanup_errors=True) as empty:
+            os.environ[name] = empty
+            try:
+                return run_check(argv, cwd)
+            finally:
+                if before is None:
+                    del os.environ[name]
+                else:
+                    os.environ[name] = before
+    return run
 
 
 def _problem(doc: object) -> str | None:
