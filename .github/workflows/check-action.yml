@@ -1,0 +1,64 @@
+name: Check action
+
+# Runs actions/check as a real step. The tests run its script directly, which cannot
+# show that GitHub finds the action, passes its inputs or returns its verdict.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-action-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-action:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: make a project with one real check and one hollow check
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/project"
+          cd "$RUNNER_TEMP/project"
+          printf 'def total(a, b):\n    return a + b\n' > cart.py
+          claims() {
+            printf '{"author": "ci", "claims": [{"id": "c", "text": "total adds", "check": {"argv": ["python3", "-c", "%s"], "expect_exit": 0, "about": ["cart.py"]}}]}\n' "$1"
+          }
+          claims 'import cart; assert cart.total(2, 3) == 5' > real.json
+          claims 'import cart' > hollow.json
+
+      - name: a real check passes
+        id: real
+        uses: ./actions/check
+        with:
+          claims: real.json
+          working-directory: ${{ runner.temp }}/project
+
+      - name: a hollow check fails
+        id: hollow
+        continue-on-error: true
+        uses: ./actions/check
+        with:
+          claims: hollow.json
+          working-directory: ${{ runner.temp }}/project
+
+      - name: both verdicts came back as expected
+        env:
+          REAL: ${{ steps.real.outputs.verdict }}
+          HOLLOW: ${{ steps.hollow.outputs.verdict }}
+          HOLLOW_OUTCOME: ${{ steps.hollow.outcome }}
+        run: |
+          echo "real=$REAL hollow=$HOLLOW hollow step=$HOLLOW_OUTCOME"
+          test "$REAL" = PASS
+          test "$HOLLOW" = FAIL
+          test "$HOLLOW_OUTCOME" = failure
