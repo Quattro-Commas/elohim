@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import py_compile
 import subprocess
 import sys
 from pathlib import Path
@@ -131,9 +132,13 @@ def test_a_check_tied_to_the_real_folder_is_not_proven(project):
 
 
 def test_a_stale_bytecode_cache_does_not_hide_a_break(project):
-    """Same size, same second: Python would trust an old .pyc and run unbroken code."""
-    subprocess.run([PY, "-c", "import cart"], cwd=project, check=True,
-                   env={k: v for k, v in os.environ.items() if k != "PYTHONDONTWRITEBYTECODE"})
+    """Python can trust an old .pyc and run unbroken code.
+
+    That happens when size and whole-second mtime match, which depends on timing. An
+    unchecked .pyc is always trusted, so this does not depend on how fast the test runs.
+    """
+    py_compile.compile(str(project / "cart.py"), doraise=True,
+                       invalidation_mode=py_compile.PycInvalidationMode.UNCHECKED_HASH)
     assert list(project.glob("__pycache__/cart*"))
     code, row = run(project, check(GOOD, **WRITTEN), "--challenge")
     assert (code, row["challenge"]["result"]) == (0, "proven")
