@@ -32,3 +32,26 @@ _probe_scratch.py
 *.egg-info/
 .mypy_cache/
 ruff_cache/
+
+# secrets: never commit these
+*.pem
+*.key
+*.p12
+*.pfx
+.netrc
+.pypirc
+credentials.json
+secrets.json
+
+# editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.log
+
+# local coverage and lint caches
+.coverage
+htmlcov/
+.ruff_cache/

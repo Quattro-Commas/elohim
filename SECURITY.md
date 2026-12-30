@@ -19,8 +19,16 @@ mirrors mean any edit has to be made consistently in several places, in public,
 in the commit history, and it is reviewable there. Read the diff, not the
 badge.
 
-Nothing here executes untrusted input, reaches the network, or installs
-anything. The hygiene lint enforces the standard-library-only rule, and
+## What runs on your computer
+
+`elohim check` runs the commands in the claims file you give it, with your own
+permissions. That is its job, and it is not sandboxed. Read a file you did not
+write with `elohim check --show` before you run it. The Claude Code plugin works
+the same way: it runs only commands you approve, and that rule is an instruction
+to Claude, not a security barrier.
+
+The instruments execute no input, and neither they nor the published package
+reach the network. The hygiene lint enforces the standard-library-only rule, and
 `install.sh` runs the *installed copy's own gate* rather than trusting the
 file it just copied.
 

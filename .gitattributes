@@ -1,0 +1,7 @@
+# Every instrument is pinned by its bytes, so a checkout must not change line endings.
+* text=auto eol=lf
+*.png binary
+*.whl binary
+
+# Derived by tools/sync_adapters.py. Collapsed in diffs, left out of language statistics.
+plugins/elohim/skills/** linguist-generated=true

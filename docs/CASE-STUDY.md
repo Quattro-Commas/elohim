@@ -5,7 +5,7 @@
 This is the case for a specific kind of engineering: a gate that decides whether a
 hard-mathematics result — one produced by an agent, a model, or a person — is
 actually true, arranged so that it **cannot return a verdict for a result it has
-not measured**. The full technical reference is [README.md](../README.md); this
+not measured**. The full technical reference is [GUIDE.md](GUIDE.md); this
 document is the argument, the evidence, and — deliberately, at length — the
 limits.
 

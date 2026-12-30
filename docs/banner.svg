@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="t d">
+<title id="t">Elohim</title>
+<desc id="d">Elohim checks what your AI agent says it did. Three claims with their exit codes: one held, two were false.</desc>
+<style>
+text{font-family:"Avenir Next","Segoe UI",Ubuntu,"Helvetica Neue",Arial,sans-serif;fill:#eaf2f5}
+.c{font-size:25px}.r{font-size:25px;font-weight:700}.s{font-size:19px;fill:#a9c4d1}
+.f{fill:#ffc247}.h{fill:#93dcc6}
+</style>
+<rect width="1200" height="400" rx="14" fill="#14384c"/>
+<text x="56" y="176" font-size="92" font-weight="700" letter-spacing="-2">Elohim</text>
+<text x="60" y="232" font-size="28">Checks what your AI agent</text>
+<text x="60" y="268" font-size="28">says it did.</text>
+<path d="M548 56V344" stroke="#3b6379" stroke-width="2"/>
+<text class="c" x="604" y="110">“All unit tests pass.”</text>
+<text class="r f" x="1144" y="110" text-anchor="end">False</text>
+<text class="s" x="604" y="142">Exit code 1. One of three tests failed.</text>
+<text class="c" x="604" y="206">“No TODO comments are left.”</text>
+<text class="r f" x="1144" y="206" text-anchor="end">False</text>
+<text class="s" x="604" y="238">Exit code 0, expected 1. Found on line 7.</text>
+<text class="c" x="604" y="302">“The README says 1.1.0.”</text>
+<text class="r h" x="1144" y="302" text-anchor="end">Held</text>
+<text class="s" x="604" y="334">Exit code 0. Found on line 3.</text>
+</svg>
