@@ -144,7 +144,7 @@ python3 tests/test_all.py          # → ALL_SKILLS_PASS
 python3 skills/elohim-harness/scripts/claim_binding.py
 ```
 
-MIT licensed, standard library only, no network access, no runtime dependencies.
+PolyForm Noncommercial licensed, standard library only, no network access, no runtime dependencies.
 The published wheel declares none either, so `pip install` moves code and never
 resolves a package the gate could have been tampered with. Every number above is
 re-derivable from a clean clone by anyone who runs these two commands.

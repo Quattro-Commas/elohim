@@ -234,7 +234,8 @@ Ask for a verdict, not a number:
 
 ## Distribution
 
-MIT. One repository, one canonical `skills/` tree, byte-identical copies per
+PolyForm Noncommercial 1.0.0; commercial use needs permission. The `elohim-check` plugin
+is MIT. One repository, one canonical `skills/` tree, byte-identical copies per
 agent adapter. Install them with `./install.sh` from a clone, or through the
 plugin marketplaces declared here: `.agents/plugins/` for Codex and
 `.claude-plugin/` for Claude Code. Separately, `pyproject.toml` builds the same

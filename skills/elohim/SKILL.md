@@ -1,7 +1,7 @@
 ---
 name: elohim
 description: Runs the bundled ELOHIM instrument and checks that its own recorded measurements have not moved. It re-measures every fact in its pinned ledger, prints the residual, re-derives six numeric traps with separate code, and verifies the checksum of the instrument. Use when the user asks to run the ELOHIM gate, check the ELOHIM ledger, see whether an ELOHIM measurement drifted, or awaken the summoning shard. It covers only the facts in its own ledger and does not verify other numbers or claims.
-license: MIT
+license: PolyForm-Noncommercial-1.0.0
 compatibility: Requires Python 3.10 or newer. Standard library only, no network access, no build step. Verified on Linux with Python 3.14, and on the open agent skills standard layout read by Codex, Claude Code, opencode and Cursor.
 metadata:
   author: BoozeLee

@@ -3,5 +3,5 @@
   "private": true,
   "type": "module",
   "description": "ESM marker so the opencode plugin is parsed as a module.",
-  "license": "MIT"
+  "license": "PolyForm-Noncommercial-1.0.0"
 }

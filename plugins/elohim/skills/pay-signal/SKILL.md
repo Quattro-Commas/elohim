@@ -11,7 +11,7 @@ description: >-
   effort or a private workaround, and reports which needs have no verified
   position rather than ranking them anyway. Does NOT predict revenue, price
   or willingness to pay; those need a transaction.
-license: MIT
+license: PolyForm-Noncommercial-1.0.0
 compatibility: linux, macos, windows
 metadata:
   author: BoozeLee

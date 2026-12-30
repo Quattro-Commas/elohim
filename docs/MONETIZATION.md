@@ -2,7 +2,8 @@
 
 ## The decision
 
-**GitHub Sponsors from launch. MIT for the software. Paid enterprise support and
+**GitHub Sponsors from launch. Free for noncommercial use, under PolyForm Noncommercial
+1.0.0. Commercial use by permission, agreed directly. Paid enterprise support and
 a signed manifest, sold, only when someone asks.**
 
 No hosted execution. No account. No telemetry. The gate is a local process the
@@ -42,6 +43,7 @@ large enough to matter.
 
 | Offer | What it is | Why someone pays |
 | --- | --- | --- |
+| Commercial license | Written permission to use the software commercially | The public license covers noncommercial use only. |
 | Sponsorship | Recurring support, no service attached | Keeps the traps and the ledger maintained as the instrument grows. |
 | Maintained pin | A signed `ledger.json` manifest plus an upgrade commitment | Teams who cannot let a checksum drift silently on their own schedule. |
 | Integration help | Porting a measured fact into another engine's rule system | The mapping is the hard part; the arithmetic is already in `references/`. |
