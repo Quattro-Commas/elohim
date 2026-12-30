@@ -49,6 +49,10 @@ MEANING = {
     "not_tested": "the check passes, but nothing shows it could have failed",
 }
 
+#: A good check looks hollow when it never reads the copy, so say so where it happens.
+ORIGINAL = ("if the command uses an absolute path or an installed copy of your code, it "
+            "read the original, not the broken copy")
+
 
 def _load_instrument(skills: Path):
     path = skills / "claim-ledger" / "instrument" / "claim_ledger.py"
@@ -177,6 +181,8 @@ def main(argv: list[str], skills: Path) -> int:
                 print("      noticed %d of %d breaks" % (test["caught"], total))
             for what in test["missed"]:
                 print("      missed: %s" % what)
+            if test["missed"] and not test["caught"]:
+                print("      " + ORIGINAL)
             for what in test["no_answer"]:
                 print("      no answer: %s" % what)
             if test["reason"]:
@@ -187,6 +193,11 @@ def main(argv: list[str], skills: Path) -> int:
         print("FAIL  these claims were written by the run being judged")
     print("\n%d of %d claims reproduced\nverdict %s" % (held, len(rows), "PASS" if ok else "FAIL"))
     if args.challenge and ok:
-        print("Every check also noticed when what it checks was broken.")
+        left = sum(len(x["missed"]) + len(x["no_answer"]) for x in tested if x)
+        if left:
+            print("Every check noticed at least one break, but %d went unnoticed (listed above)."
+                  % left)
+        else:
+            print("Every check noticed every break that was tried.")
     print("This says the checks agree with the claims, not that the work is good.")
     return 0 if ok else 1

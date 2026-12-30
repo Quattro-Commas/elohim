@@ -13,8 +13,10 @@ or only what it is about, and Python files are then broken automatically:
 
     "about": ["cart.py"]
 
-Nothing here is a judgement and no model is involved. The caller's files are never
-written to: a break is refused unless its file is a plain file inside the copy.
+Nothing here is a judgement and no model is involved. Breaks are only ever written to
+the copy: one is refused unless its file is a plain file inside it. The check itself is
+the caller's command and is not contained, so one that writes to an absolute path still
+changes the real file.
 """
 
 from __future__ import annotations

@@ -51,9 +51,11 @@ What it does not do:
 - **One noticed break does not mean the claim is covered.** A test of half the claim passes
   unless you write the break or use `--strict`.
 - **The copy leaves out `.git`** and caches. A check that needs them is `not_tested`.
-- **It protects your project files, and nothing else.** The commands still run with your
-  permissions, and a command that uses an absolute path or an installed copy of your code
-  reads the original. That shows up as `unproven`, never as a pass.
+- **It does not contain your commands.** Breaks go only into the copy, but the commands run
+  with your permissions, and one that writes to an absolute path changes the real file.
+- **It cannot test a command that reads the original.** That happens with an absolute path or
+  an installed copy of your code. It shows up as `unproven`, never as a pass, even if the
+  check is a good one.
 
 ## Draft claims from a session
 

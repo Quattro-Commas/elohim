@@ -82,6 +82,39 @@ def test_strict_fails_on_a_missed_automatic_break(project):
     assert (code, row["result"]) == (1, "unproven")
 
 
+def shown(cwd):
+    """The exit code and what a person sees, for the claims file `run` left behind."""
+    done = subprocess.run(
+        [PY, "-c", "import sys; sys.path.insert(0, %r); from elohim_gate.cli import main; "
+                   "sys.exit(main())" % str(ROOT), "check", "claims.json", "--challenge"],
+        cwd=cwd, capture_output=True, text=True)
+    return done.returncode, done.stdout
+
+
+@pytest.mark.parametrize("how, said, unsaid", [
+    (WRITTEN, "noticed every break", "at least one"),
+    ({"about": ["cart.py"]}, "noticed at least one break, but 1 went unnoticed", "every break"),
+])
+def test_a_pass_does_not_claim_more_than_was_noticed(project, how, said, unsaid):
+    """The untested function's break is missed, and the closing line has to say so."""
+    (project / "cart.py").write_text(CART + "\n\ndef spare(a):\n    return a\n")
+    code, _ = run(project, check(GOOD, **how), "--challenge")
+    assert code == 0
+    code, printed = shown(project)
+    assert code == 0
+    assert said in printed and unsaid not in printed
+
+
+@pytest.mark.parametrize("good_check, hinted", [(False, True), (True, False)])
+def test_a_check_that_read_the_original_gets_a_hint(project, good_check, hinted):
+    original = "import sys; sys.path.insert(0, %r); " % str(project)
+    argv = GOOD if good_check else [PY, "-c", original + GOOD[2]]
+    run(project, check(argv, about=["cart.py"]), "--challenge")
+    code, printed = shown(project)
+    assert code == (0 if good_check else 1)
+    assert ("installed copy of your code" in printed) is hinted
+
+
 def test_your_files_are_never_changed(project):
     before = {p: p.read_bytes() for p in project.rglob("*") if p.is_file()}
     run(project, check(GOOD, about=["cart.py"]), "--challenge")

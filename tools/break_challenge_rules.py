@@ -30,6 +30,8 @@ RULES = [
     ("work on a copy", CHALLENGE, "path = root / name\n            original", "path = cwd / name\n            original"),
     ("only a proven check passes", CHECK, 'if tested[i]["result"] != "proven":', "if False:"),
     ("a contradicted claim is not challenged", CHECK, 'if row["class"] != "reproduced":\n                continue', "if False:\n                continue"),
+    ("a pass admits missed breaks", CHECK, "        if left:", "        if False:"),
+    ("a check that read the original gets a hint", CHECK, 'if test["missed"] and not test["caught"]:', "if False:"),
     ("the last run counts", DRAFT, "latest[argv] = failed", "latest.setdefault(argv, failed) if not failed else None"),
     ("shell commands are not used", DRAFT, "if any(c in SHELL for c in command.strip()):", "if False:"),
     ("a sentence never gets a check", DRAFT, '"check": None}', '"check": {"argv": ["true"], "expect_exit": 0}}'),
