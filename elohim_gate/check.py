@@ -156,6 +156,7 @@ def main(argv: list[str], skills: Path) -> int:
 
     if args.json:
         print(json.dumps({
+            "schema": "elohim.check/1",
             "verdict": "PASS" if ok else "FAIL",
             "reproduced": held,
             "total": len(rows),
@@ -163,6 +164,7 @@ def main(argv: list[str], skills: Path) -> int:
             "claims": [
                 {"id": c["id"], "text": c["text"], "result": r["class"],
                  "expected_exit": r["expect_exit"], "actual_exit": r["actual_exit"],
+                 "command": (c.get("check") or {}).get("argv"),
                  **({"challenge": t} if t else {})}
                 for c, r, t in zip(doc["claims"], rows, tested)
             ],

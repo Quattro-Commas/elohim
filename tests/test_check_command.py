@@ -57,7 +57,9 @@ def test_one_hollow_claim_fails_the_file(tmp_path, check, result):
     done = run(tmp_path, claims(tmp_path, exits(0), check), "--json")
     payload = json.loads(done.stdout)
     assert done.returncode == 1
+    assert payload["schema"] == "elohim.check/1"
     assert payload["verdict"] == "FAIL"
+    assert payload["claims"][1]["command"] == (check or {}).get("argv")
     assert [row["result"] for row in payload["claims"]] == ["reproduced", result]
 
 
