@@ -21,6 +21,8 @@ import shlex
 import sys
 from pathlib import Path
 
+from elohim_gate import shell
+
 EXAMPLE = {
     "schema": "elohim.claim_ledger.claims/1",
     "author": "who made these claims",
@@ -45,6 +47,7 @@ MEANING = {
     "off_scope_check": "the check does not mention what the claim is about",
     "check_never_ran": "the check could not run",
     "no_expectation": "the claim does not say which exit code it expects",
+    "hidden_failure": "the check can pass even when what it runs fails",
     "unproven": "the check passes, but it missed a break it should have noticed",
     "not_tested": "the check passes, but nothing shows it could have failed",
 }
@@ -139,6 +142,13 @@ def main(argv: list[str], skills: Path) -> int:
 
     m = _load_instrument(skills).measure(path, Path.cwd())
     rows = m["rows"]
+    # The instrument is pinned, and sees only that the shell exited as expected.
+    for claim, row in zip(doc["claims"], rows):
+        if row["class"] == "reproduced":
+            weak = shell.problem([str(a) for a in claim["check"]["argv"]])
+            if weak:
+                row["class"] = weak[0]
+                m["warnings"].append("%s: %s" % (claim["id"], weak[1]))
     tested: list[dict | None] = [None] * len(rows)
     if args.challenge:
         from elohim_gate.challenge import challenge
@@ -165,6 +175,7 @@ def main(argv: list[str], skills: Path) -> int:
                 {"id": c["id"], "text": c["text"], "result": r["class"],
                  "expected_exit": r["expect_exit"], "actual_exit": r["actual_exit"],
                  "command": (c.get("check") or {}).get("argv"),
+                 "seen_to_fail": bool(t and t["caught"]),
                  **({"challenge": t} if t else {})}
                 for c, r, t in zip(doc["claims"], rows, tested)
             ],
@@ -194,6 +205,8 @@ def main(argv: list[str], skills: Path) -> int:
     if m["self_authored"]:
         print("FAIL  these claims were written by the run being judged")
     print("\n%d of %d claims reproduced\nverdict %s" % (held, len(rows), "PASS" if ok else "FAIL"))
+    if ok and not args.challenge:
+        print("Passed, but never seen to fail: --challenge tests whether each check could.")
     if args.challenge and ok:
         left = sum(len(x["missed"]) + len(x["no_answer"]) for x in tested if x)
         if left:

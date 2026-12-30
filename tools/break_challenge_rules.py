@@ -14,8 +14,9 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TESTS = ("test_challenge.py", "test_draft.py", "test_check_action.py", "test_check_command.py")
+TESTS = ("test_hidden_failures.py", "test_challenge.py", "test_draft.py", "test_check_action.py", "test_check_command.py")
 CHALLENGE, DRAFT = "elohim_gate/challenge.py", "elohim_gate/draft.py"
+SHELL = "elohim_gate/shell.py"
 CHECK, ACTION = "elohim_gate/check.py", "actions/check/action.yml"
 RULES = [
     ("a missed written break sinks the claim", CHALLENGE, 'good = not out["missed"] and not out["no_answer"]', "good = True"),
@@ -32,6 +33,13 @@ RULES = [
     ("a contradicted claim is not challenged", CHECK, 'if row["class"] != "reproduced":\n                continue', "if False:\n                continue"),
     ("a pass admits missed breaks", CHECK, "        if left:", "        if False:"),
     ("a check that read the original gets a hint", CHECK, 'if test["missed"] and not test["caught"]:', "if False:"),
+    ("a pipe is refused", SHELL, 'if "|" in marks and "pipefail" not in on:', "if False:"),
+    ("an or is refused", SHELL, 'if "||" in marks:', "if False:"),
+    ("a semicolon is refused", SHELL, 'if (";" in marks or "\\n" in marks) and "errexit" not in on:', "if False:"),
+    ("quoted text is not an operator", SHELL, "elif char in \"'\\\"\":", "elif False:"),
+    ("a refused command fails its claim", CHECK, 'row["class"] = weak[0]', "pass"),
+    ("a break may not only be a syntax error", CHALLENGE, "and _parses(source) and not _parses(broken)", "and False"),
+    ("a pass admits it was never seen to fail", CHECK, "if ok and not args.challenge:", "if False:"),
     ("the last run counts", DRAFT, "latest[argv] = failed", "latest.setdefault(argv, failed) if not failed else None"),
     ("shell commands are not used", DRAFT, "if any(c in SHELL for c in command.strip()):", "if False:"),
     ("a sentence never gets a check", DRAFT, '"check": None}', '"check": {"argv": ["true"], "expect_exit": 0}}'),

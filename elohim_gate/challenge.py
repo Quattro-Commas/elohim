@@ -133,6 +133,14 @@ def python_breaks(source: bytes) -> list[tuple[int, int, bytes, str]]:
     return keep
 
 
+def _parses(source: bytes) -> bool:
+    try:
+        ast.parse(source)
+    except (SyntaxError, ValueError):
+        return False
+    return True
+
+
 def _spread(items: list, limit: int) -> list:
     """`limit` items, evenly spaced and always the same ones."""
     if len(items) <= limit:
@@ -180,7 +188,11 @@ def plan(claim: dict, root: Path, limit: int) -> tuple[list[tuple[str, bytes, st
                 raise Refused("%r appears %d times in %s, not once" % (find, count, item["file"]))
             if find == replace:
                 raise Refused("a break must change something: %r" % find)
-            out.append((item["file"], source.replace(find.encode(), replace.encode()),
+            broken = source.replace(find.encode(), replace.encode())
+            if item["file"].endswith(".py") and _parses(source) and not _parses(broken):
+                raise Refused("a break may not make %s unreadable: any import notices that, "
+                              "so it proves nothing" % item["file"])
+            out.append((item["file"], broken,
                         "%s: %r becomes %r" % (item["file"], find, replace)))
         return out, True
 

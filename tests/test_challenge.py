@@ -82,11 +82,12 @@ def test_strict_fails_on_a_missed_automatic_break(project):
     assert (code, row["result"]) == (1, "unproven")
 
 
-def shown(cwd):
+def shown(cwd, challenge=True):
     """The exit code and what a person sees, for the claims file `run` left behind."""
     done = subprocess.run(
         [PY, "-c", "import sys; sys.path.insert(0, %r); from elohim_gate.cli import main; "
-                   "sys.exit(main())" % str(ROOT), "check", "claims.json", "--challenge"],
+                   "sys.exit(main())" % str(ROOT), "check", "claims.json",
+         *(["--challenge"] if challenge else [])],
         cwd=cwd, capture_output=True, text=True)
     return done.returncode, done.stdout
 
@@ -154,6 +155,25 @@ def test_an_absolute_path_to_a_real_file_is_refused(project):
 def test_a_break_that_is_not_exact_is_refused(project, item):
     code, row = run(project, check(GOOD, breaks=[item]), "--challenge")
     assert (code, row["result"]) == (1, "not_tested")
+
+
+@pytest.mark.parametrize("argv", [GOOD, WEAK])
+def test_a_break_that_only_makes_a_file_unreadable_is_refused(project, argv):
+    """Any import notices that, so even a hollow check would look proven."""
+    how = {"breaks": [{"file": "cart.py", "find": "(a, b):", "replace": "(a, b:"}]}
+    code, row = run(project, check(argv, **how), "--challenge")
+    assert (code, row["result"]) == (1, "not_tested")
+    assert "unreadable" in row["challenge"]["reason"]
+
+
+def test_a_pass_says_whether_the_check_was_seen_to_fail(project):
+    plain = run(project, check(GOOD, **WRITTEN))[1]
+    proven = run(project, check(GOOD, **WRITTEN), "--challenge")[1]
+    hollow = run(project, check(WEAK, **WRITTEN), "--challenge")[1]
+    assert [r["seen_to_fail"] for r in (plain, proven, hollow)] == [False, True, False]
+    assert "never seen to fail" not in shown(project)[1]
+    run(project, check(GOOD, **WRITTEN))
+    assert "never seen to fail" in shown(project, challenge=False)[1]
 
 
 def test_a_check_tied_to_the_real_folder_is_not_proven(project):
