@@ -486,7 +486,7 @@ DOC_FIGURES: list[tuple[str, str, str, str]] = [
     ("docs/ROADMAP.md", "of which contradicted ", "after", "replay_claims_contradicted"),
     ("docs/ROADMAP.md", "asserted-but-never-measured ", "after",
      "replay_claims_unverified"),
-    # The public front door. This file was the worst offender in the repository and had
+    # This section was part of README.md, the public front door, until 2026-12-31. It was the worst offender in the repository and had
     # no gate at all: it omitted two of the eight skills, under-counted `elohim` by
     # nine facts, carried an instrument pin a later edit had invalidated, reported the
     # pre-`claim-ledger` 81/38/6, and asserted in prose that its own numbers were "not
@@ -498,12 +498,12 @@ DOC_FIGURES: list[tuple[str, str, str, str]] = [
     # close the gap would be a gate that looks load-bearing and is not. Those cells
     # come from each skill's committed ledger; a future figure that can derive them
     # should.
-    ("README.md", "pinned facts, ", "before", "total_facts"),
-    ("README.md", "independent trap re-derivations, ", "before", "total_traps"),
-    ("README.md", " instrument pins. Every", "before", "pins_passing"),
-    ("README.md", "claims adjudicated ", "after", "replay_claims_adjudicated"),
-    ("README.md", "of which contradicted ", "after", "replay_claims_contradicted"),
-    ("README.md", "asserted-but-never-measured ", "after", "replay_claims_unverified"),
+    ("docs/NUMERICAL-GATE.md", "pinned facts, ", "before", "total_facts"),
+    ("docs/NUMERICAL-GATE.md", "independent trap re-derivations, ", "before", "total_traps"),
+    ("docs/NUMERICAL-GATE.md", " instrument pins. Every", "before", "pins_passing"),
+    ("docs/NUMERICAL-GATE.md", "claims adjudicated ", "after", "replay_claims_adjudicated"),
+    ("docs/NUMERICAL-GATE.md", "of which contradicted ", "after", "replay_claims_contradicted"),
+    ("docs/NUMERICAL-GATE.md", "asserted-but-never-measured ", "after", "replay_claims_unverified"),
 ]
 
 _INT = re.compile(r"\d[\d,]*")

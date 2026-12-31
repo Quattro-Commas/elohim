@@ -269,7 +269,7 @@ def doc_figure_controls() -> int:
     pristine bytes between cases, so one control cannot cause the next to fail.
 
     Two documents are covered. `docs/ROADMAP.md` was the first, and it is the
-    internal status table. `README.md` is the public front door and had no gate
+    internal status table. `docs/NUMERICAL-GATE.md` was part of the README and had no gate
     at all until the recall work bound it -- it had been omitting two of the
     eight skills and under-counting a third for months, and nothing in the
     repository would have noticed. A control per document is what keeps the
@@ -286,7 +286,7 @@ def doc_figure_controls() -> int:
 
     doc = "docs/ROADMAP.md"
     pristine = (ROOT / doc).read_text(encoding="utf-8")
-    readme_rel = "README.md"
+    readme_rel = "docs/NUMERICAL-GATE.md"
     readme = (ROOT / readme_rel).read_text(encoding="utf-8")
 
     # These three literals are DERIVED from the document, not written out here.
@@ -366,7 +366,7 @@ def doc_figure_controls() -> int:
          "docs/ROADMAP.md", "total_traps"),
         (_row(r"\d+ independent trap re-derivations,", "README trap total", readme, readme_rel),
          "77 independent trap re-derivations,",
-         "README.md", "total_traps"),
+         readme_rel, "total_traps"),
     ]
 
     # The README set. One case per bound figure, and the anchor is derived so the
@@ -449,7 +449,7 @@ def doc_figure_controls() -> int:
                         print(f"    {ln.strip()[:150]}")
         target.write_text(pristine, encoding="utf-8")
 
-        # README.md, same three-part discipline. Restored from its own pristine bytes
+        # The numerical gate page, same three-part discipline. Restored from its own pristine bytes
         # rather than ROADMAP's, so a case that writes one document cannot leave the
         # other mutated for the next group.
         readme_target = work / readme_rel
@@ -460,13 +460,13 @@ def doc_figure_controls() -> int:
                 continue
             readme_target.write_text(readme.replace(old, new, 1), encoding="utf-8")
             rc, out = run_check(work)
-            ok = rc == 1 and "FAIL doc:rel=README.md" in out
+            ok = rc == 1 and f"FAIL doc:rel={readme_rel}" in out
             print(f"  CATCH  {why[:52]:<52} {'CAUGHT' if ok else 'rc=%d' % rc}")
             if not ok:
                 bad += 1
             else:
                 line = next((ln for ln in out.splitlines()
-                             if "FAIL doc:rel=README.md" in ln), "")
+                             if f"FAIL doc:rel={readme_rel}" in ln), "")
                 if line:
                     print(f"    {line.strip()[:150]}")
         readme_target.write_text(readme, encoding="utf-8")
