@@ -15,6 +15,7 @@
     "assume the gap is only in the tests."
   ],
   "exemptions": {
+    "tests/test_package_metadata.py::test_the_action_does_not_name_the_package_it_installs": "Added 2026-12-31 after the rename to elohim-check broke the Action on main. It fails with the old install line put back, but no recorded CI run has passed it yet.",
     "tests/test_verify_repo_state.py::test_only_a_pull_request_may_be_ahead_of_the_index": "Added 2026-12-31 with the 0.6.0 release fix, so no recorded CI run has passed it yet. Four of its five cases are controls that must still report a finding.",
     "tests/test_check_claims_plugin.py::test_the_skill_makes_every_exit_code_visible": "Added 2026-12-28 with elohim-check 0.2.1. It passes locally and refuses the skill with either half of the rule removed, but no runner has recorded it yet. Declared debt, not a recorded pass; retire this entry once CI records the gate.",
     "tests/test_check_claims_plugin.py::test_the_committed_plugin_matches_its_source": "Added 2026-12-28 when the elohim-check plugin became instructions only. It passes locally and its controls were seen to refuse a changed plugin and a script, but no runner has recorded it yet. Declared debt, not a recorded pass; retire this entry once CI records the gate.",

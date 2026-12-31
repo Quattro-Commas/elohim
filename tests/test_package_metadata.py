@@ -724,3 +724,13 @@ def test_these_assertions_can_fail():
 
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__]))
+
+
+def test_the_action_does_not_name_the_package_it_installs():
+    """`name @ git+URL` fails when `name` is not what that revision declares.
+
+    Turn red by putting `elohim @ ` back in front of the URL in action.yml.
+    """
+    text = (REPO_ROOT / "action.yml").read_text(encoding="utf-8")
+    installs = re.findall(r'"([^"\n]*)git\+https://github\.com/Quattro-Commas/elohim@', text)
+    assert installs == [""], installs
