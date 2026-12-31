@@ -26,6 +26,16 @@ The cost of that decision is the subject of the second half of this file.
 
 ## Cutting a release
 
+Three settings outside this repository's files must be right, or nothing is uploaded:
+
+- **GitHub, Actions settings:** `pypa/gh-action-pypi-publish` must be allowed. When it is
+  not, the run ends as `startup_failure` with no jobs. That happened on 2026-12-31.
+- **GitHub, the `pypi` environment:** it accepts `main` only, so publish after merging.
+- **PyPI, `elohim-check`:** the trusted publisher in the table below must exist.
+
+A release pull request may declare a version newer than the index. After the merge, Core CI
+on `main` stays red until the upload has happened, then passes when run again.
+
 **1. Merge the release branch.** The workflow that publishes should be the one
 that has run, not the one that is about to.
 

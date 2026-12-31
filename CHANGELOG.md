@@ -53,6 +53,10 @@ version, and no version is covered by a stability guarantee.
 - **Usernames removed** from the `pay-signal` corpus. The instrument never read them,
   and no measurement moved.
 
+- **A release can be merged again.** Core CI refused any version that PyPI did not have
+  yet, while publishing is only allowed from `main`. A pull request may now be ahead of the
+  index. `main` may not.
+
 ## The `elohim-check` package before 0.6.0
 
 These releases went to a second PyPI project,

@@ -186,6 +186,7 @@ def test_an_index_serving_another_version_is_reported_with_both(monkeypatch):
     Both numbers go in the message: a reader shown only "mismatch" has to go and
     look up which of the two is the odd one out.
     """
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
     monkeypatch.setattr(vrs, "_declared_version", lambda: "0.4.0")
     monkeypatch.setattr(
         vrs.urllib.request,
@@ -195,6 +196,21 @@ def test_an_index_serving_another_version_is_reported_with_both(monkeypatch):
     (finding,) = vrs.check_index()
     assert "0.4.0" in finding, finding
     assert "0.3.0" in finding, finding
+
+
+@pytest.mark.parametrize("event, declared, findings", [
+    ("pull_request", "0.6.0", 0),   # a release about to be merged
+    ("push", "0.6.0", 1),           # the same tree on main, not uploaded yet
+    ("pull_request", "0.4.0", 1),   # a tree behind the index
+    ("pull_request", "0.5.0", 1),   # released before, but not what the index serves
+    ("pull_request", "next", 1),    # a version this check cannot read
+])
+def test_only_a_pull_request_may_be_ahead_of_the_index(monkeypatch, event, declared, findings):
+    monkeypatch.setenv("GITHUB_EVENT_NAME", event)
+    monkeypatch.setattr(vrs, "_declared_version", lambda: declared)
+    monkeypatch.setattr(vrs.urllib.request, "urlopen", lambda *a, **k: _fake_response(
+        {"info": {"version": "0.5.1"}, "releases": {"0.5.0": [], "0.5.1": []}}))
+    assert len(vrs.check_index()) == findings
 
 
 def test_an_unreachable_index_is_unverified_and_never_a_pass(monkeypatch):
