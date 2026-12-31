@@ -56,6 +56,8 @@ version, and no version is covered by a stability guarantee.
 - **A release can be merged again.** Core CI refused any version that PyPI did not have
   yet, while publishing is only allowed from `main`. A pull request may now be ahead of the
   index. `main` may not.
+- **The census Action installs by address only.** It named the package `elohim`, so pip refused
+  this release's new name. It now works for revisions with either name.
 
 ## The `elohim-check` package before 0.6.0
 
