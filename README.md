@@ -25,6 +25,31 @@ Commercial use needs [permission](#license).
 | Check claims in a script or CI, without an AI | The command line tool | `python3 -m pip install elohim-check` |
 | Pin numerical results so they cannot drift | The gate and its eight skills | [The guide](https://github.com/Quattro-Commas/elohim/blob/main/docs/GUIDE.md) |
 
+## Does it work?
+
+Tests that pass prove little if they would have passed anyway. The repository has a small
+benchmark for that: fifteen claims with known answers, many of them backed by a check that
+looks fine and proves nothing.
+
+| | Right | Wrongly accepted | Wrongly rejected |
+|---|---|---|---|
+| `check` | 7 of 15 | 8 | 0 |
+| `check --challenge` | 13 of 15 | 1 | 1 |
+
+`--challenge` breaks the code on purpose and sees whether the check notices
+([how](#could-the-check-have-failed)). Reproduce the table from a clone with
+`python3 benchmark/run.py`. I wrote the cases myself and they are small, so they show that
+the mechanism works, not how often it matters. The
+[benchmark page](https://github.com/Quattro-Commas/elohim/blob/main/benchmark/README.md) explains both misses.
+
+## Inside the project
+
+- **The checker is checked.** CI runs on Python 3.10, 3.12 and 3.14, and a test fails if the
+  table above stops matching what the benchmark measures.
+- **No runtime dependencies.** The package uses only Python's standard library.
+- **Failures are written down.** The [case study](https://github.com/Quattro-Commas/elohim/blob/main/docs/CASE-STUDY.md)
+  covers six confident, wrong results that led to this project, and what it still cannot do.
+
 ## Use it inside Claude Code
 
 Install the plugin, then ask in your own words:
