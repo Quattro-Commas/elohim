@@ -125,8 +125,7 @@ FAIL  the discount is tested
 
 `about` breaks Python files automatically. For anything else, write the break yourself:
 `"breaks": [{"file": "app.conf", "find": "timeout = 30", "replace": "timeout = 31"}]`.
-[The guide](https://github.com/Quattro-Commas/elohim/blob/main/docs/GUIDE.md#challenge-a-check) has the rules and the limits. This is not in a
-published release yet.
+[The guide](https://github.com/Quattro-Commas/elohim/blob/main/docs/GUIDE.md#challenge-a-check) has the rules and the limits.
 
 ### Run it in CI
 

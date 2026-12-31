@@ -46,7 +46,7 @@ INIT = re.compile(r'^__version__ = "([^"]+)"', re.MULTILINE)
 # `uv.lock` declares one per package, so the name line is what scopes this to
 # the project. Anchoring on the name is also what keeps a dependency's version
 # from reading as the project's.
-LOCK = re.compile(r'^name = "elohim"\nversion = "([^"]+)"', re.MULTILINE)
+LOCK = re.compile(r'^name = "elohim-check"\nversion = "([^"]+)"', re.MULTILINE)
 
 # Newest first, so the first hit is the newest released section. The bracket is
 # required: a bare `## 0.2.0` is not the format this file uses, and matching it
@@ -145,7 +145,7 @@ def test_the_extractors_actually_discriminate():
 
     # The lockfile check is the one that can silently match the wrong package,
     # because a dependency block looks identical apart from its name.
-    assert LOCK.findall('name = "elohim"\nversion = "1.2.3"') == ["1.2.3"]
+    assert LOCK.findall('name = "elohim-check"\nversion = "1.2.3"') == ["1.2.3"]
     assert LOCK.findall('name = "pytest"\nversion = "1.2.3"') == [], "must be scoped by name"
     assert LOCK.findall('version = "1.2.3"') == [], "must require the name line above it"
 

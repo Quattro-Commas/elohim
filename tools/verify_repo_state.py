@@ -175,7 +175,15 @@ def _declared_version() -> str:
     return match.group(1)
 
 
-def check_index(name: str = "elohim") -> list[str]:
+def _newer(version: object, other: object) -> bool:
+    """Is `version` a later x.y.z than `other`?  Anything unreadable is not."""
+    pair = [re.fullmatch(r"(\d+)\.(\d+)\.(\d+)", str(v)) for v in (version, other)]
+    if pair[0] is None or pair[1] is None:
+        return False
+    return tuple(map(int, pair[0].groups())) > tuple(map(int, pair[1].groups()))
+
+
+def check_index(name: str = "elohim-check") -> list[str]:
     """Does the index serve the version this tree declares?  Needs no token.
 
     `check_visibility` has no public source and says so; this one does.
@@ -191,6 +199,11 @@ def check_index(name: str = "elohim") -> list[str]:
 
     A disagreement reports both numbers, because a reader shown only "mismatch"
     has to go and look up which of the two is the odd one out.
+
+    One disagreement is allowed, and only on a pull request: a declared version that
+    is newer than everything on the index. Publishing runs from `main` alone, so a
+    release pull request that had to match the index first could never be merged. On
+    `main` the same disagreement stays a finding until the upload has happened.
     """
     declared = _declared_version()
     url = PYPI_API.format(name=name)
@@ -202,6 +215,12 @@ def check_index(name: str = "elohim") -> list[str]:
         raise Unverified("the index at %s is not verified: %s" % (url, exc)) from exc
     served = (payload.get("info") or {}).get("version")
     if served != declared:
+        released = list(payload.get("releases") or {}) + [served]
+        if (os.environ.get("GITHUB_EVENT_NAME") == "pull_request"
+                and all(_newer(declared, other) for other in released)):
+            print("verify_repo_state: this pull request releases %s; the index serves %s"
+                  % (declared, served))
+            return []
         return [
             "the index serves %s but this tree declares %s, so every document "
             "describing what is published describes a version that is not the "
