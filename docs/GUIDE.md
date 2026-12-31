@@ -25,6 +25,75 @@ with the [README](../README.md).
   either, so `pip install` moves code and never resolves a package the gate could
   have been tampered with.
 
+## Commands that hide a failure
+
+`elohim check` refuses a shell command that can pass while the thing it runs fails. The
+result is `hidden_failure`, and the note says why.
+
+| Refused | Use instead |
+|---|---|
+| `sh -c "tests \| tail"` | `bash -o pipefail -c "tests \| tail"`, or only `tests` |
+| `sh -c "tests \|\| true"` | `tests` |
+| `sh -c "tests; echo done"` | `sh -c "tests && echo done"` |
+
+It reads the text of the command and nothing else, so it does not see a pipe inside a script
+file such as `./check.sh`. `--challenge` can still find that.
+
+## Old copies of Python code
+
+Python keeps compiled copies of your code. When a file keeps its size and changes within the
+same second, Python can run the old copy. `elohim check` therefore gives every check an empty
+cache of its own, and removes it afterwards. The first import of large packages is slower.
+
+This works through the setting `PYTHONPYCACHEPREFIX`. A check that ignores Python's settings,
+such as `python3 -I` or a tool that clears the environment, still uses the normal cache.
+
+## Challenge a check
+
+`elohim check --challenge` runs every claim as usual. For each one that reproduced, it copies
+the project to a temporary folder, applies one break at a time, and runs the same command.
+
+| Result | Meaning |
+|---|---|
+| `reproduced` | The check passed, and it noticed the break |
+| `unproven` | The check passed, but missed a written break or every automatic one |
+| `not_tested` | The claim names nothing to break, or the break could not be made safely |
+
+Only `reproduced` counts as a pass.
+
+- **`breaks`** are written by a person. `find` must occur exactly once, and all of them must be
+  noticed. A break may not only make a Python file unreadable, because any import notices that.
+- **`about`** lists Python files. Comparisons, arithmetic, `and`/`or`, numbers, true/false and
+  return values are changed, at most 20 per claim (`--max-breaks`). Some changes make no
+  difference to behaviour, so one noticed break is enough, and the missed ones are listed.
+  `--strict` requires all of them.
+
+What it does not do:
+
+- **It does not measure a whole test suite.** Use mutmut, Stryker or PIT for that.
+- **One noticed break does not mean the claim is covered.** A test of half the claim passes
+  unless you write the break or use `--strict`.
+- **The copy leaves out `.git`** and caches. A check that needs them is `not_tested`.
+- **It does not contain your commands.** Breaks go only into the copy, but the commands run
+  with your permissions, and one that writes to an absolute path changes the real file.
+- **It cannot test a command that reads the original.** That happens with an absolute path or
+  an installed copy of your code. It shows up as `unproven`, never as a pass, even if the
+  check is a good one.
+
+## Draft claims from a session
+
+```bash
+elohim draft session.jsonl > claims.json
+```
+
+This reads a Claude Code session record. A test, type or lint command whose last run was not
+recorded as failed becomes a claim with that command as its check. Every sentence of the last
+message becomes a claim with no check, so it fails until you add a check or delete it.
+
+It does not decide what a sentence means. Two attempts at that were measured and dropped:
+see `skills/claim-ledger/references/limits.md`. The record can hold private text, so read the
+draft before you share it.
+
 ## Install
 
 ```bash

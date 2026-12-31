@@ -87,6 +87,22 @@ def _checkout_paths(text: str) -> set:
     return paths
 
 
+def _resolves(target: str, checkouts: set) -> bool:
+    """Whether `target` is a checkout of this repository, or an action inside one.
+
+    An action in a subdirectory, such as `actions/check`, resolves only if its
+    manifest is really there, so a misspelt directory is still dangling.
+    """
+    if target in checkouts:
+        return True
+    for checkout in checkouts:
+        prefix = "" if checkout == "." else checkout + "/"
+        if target.startswith(prefix):
+            inside = REPO_ROOT / target[len(prefix):]
+            if any((inside / name).is_file() for name in ("action.yml", "action.yaml")):
+                return True
+    return False
+
 
 def _manifests() -> list[Path]:
     """Every workflow, plus the Action's own manifest, discovered not listed."""
@@ -125,7 +141,7 @@ def test_every_third_party_action_is_pinned_to_a_named_commit():
                 # actions/checkout before running your local action?", and nothing
                 # in the repository could have said so beforehand.
                 target = value[2:].strip("/") or "."
-                if target not in checkouts:
+                if not _resolves(target, checkouts):
                     dangling.append(
                         f"{where} -- no checkout step in this manifest puts the "
                         f"repository at {target!r}, so the reference cannot resolve "
@@ -191,6 +207,14 @@ def test_the_extractor_actually_discriminates():
         "      - uses: actions/checkout@abc\n        with:\n          ref: v1\n"
         "      - name: later\n        with:\n          path: not-this-one\n"
     ) == {"."}
+
+    # An action in a subdirectory resolves only where its manifest really is.
+    assert _resolves("actions/check", {"."})
+    assert _resolves("instrument/actions/check", {"instrument"})
+    assert not _resolves("actions/chekc", {"."}), "a misspelt directory is dangling"
+    assert not _resolves("actions/check", {"instrument"}), "wrong checkout directory"
+    assert not _resolves("actions/check", set()), "nothing was checked out"
+    assert not _resolves(".", {"instrument"}), "the defect this check was written for"
 
     assert SHA_PIN.match("actions/checkout@" + "a" * 40) is not None
     assert SHA_PIN.match("github/codeql-action/init@" + "a" * 40) is not None, (

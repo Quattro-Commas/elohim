@@ -55,6 +55,15 @@ def main() -> int:
         from elohim_gate import check
 
         return check.main(sys.argv[2:], runner.parents[2])
+    if sys.argv[1:2] == ["draft"]:
+        from elohim_gate import draft
+
+        return draft.main(sys.argv[2:])
+    if sys.argv[1:] in (["--help"], ["-h"]):
+        # The runner's parser lists only its own options, and does not know these.
+        print("elohim check CLAIMS   run the check behind every claim in a file\n"
+              "elohim draft SESSION  draft a claims file from a Claude Code session\n"
+              "Add --help to either one for its options. Without a command:\n", flush=True)
     if str(_PKG_ROOT) not in sys.path:
         sys.path.insert(0, str(_PKG_ROOT))
     # The program name is passed in, not achieved by editing sys.argv.
