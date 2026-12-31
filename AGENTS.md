@@ -1,8 +1,8 @@
 # AGENTS.md
 
 elohim is a gate for numerical claims. Eight instruments measure hard
-mathematics, pin every result, and refuse to pass if anything moved — including
-the instrument itself. Six specific failures produced a result that was
+mathematics, pin every result, and refuse to pass when a result or an
+instrument no longer matches its recorded value. Six specific failures produced a result that was
 internally consistent, readable, and wrong, and none of them announced itself.
 Each is now a check that runs on every invocation.
 

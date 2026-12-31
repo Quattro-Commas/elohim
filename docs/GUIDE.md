@@ -109,7 +109,8 @@ draft before you share it.
 ```
 
 `install.sh` copies the skill, then runs the **installed copy's own gate** and
-fails the install if that gate does not pass. Nothing is trusted on the way in.
+fails the install if that gate does not pass. This finds a damaged copy. It cannot tell you
+that the source you copied from is honest.
 
 To run the gate as a command instead of installing a skill, install the package:
 

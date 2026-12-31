@@ -6,6 +6,13 @@ All notable changes to this project are recorded here. The format follows
 rather than promising compatibility: the tip of `main` is the only supported
 version, and no version is covered by a stability guarantee.
 
+## Unreleased
+
+- **A shorter README.** The numerical gate has its own page, `docs/NUMERICAL-GATE.md`, and its
+  figures are still checked against the tree.
+- **Two claims narrowed.** The documents now say that a stored checksum finds accidental
+  changes, not a deliberate edit of an instrument and its checksum together.
+
 ## [0.6.0] — 2026-12-31
 
 - **One package name.** This repository now builds `elohim-check` directly. It declared the
