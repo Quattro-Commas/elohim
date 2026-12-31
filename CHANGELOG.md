@@ -6,7 +6,11 @@ All notable changes to this project are recorded here. The format follows
 rather than promising compatibility: the tip of `main` is the only supported
 version, and no version is covered by a stability guarantee.
 
-## Unreleased
+## [0.6.0] — 2026-12-31
+
+- **One package name.** This repository now builds `elohim-check` directly. It declared the
+  older name `elohim` at 0.4.0 before, and releases were renamed by hand. `elohim` on PyPI
+  stays at 0.4.0.
 
 - **The license is now PolyForm Noncommercial 1.0.0** instead of MIT. Noncommercial use,
   changes and sharing stay free. Commercial use needs permission. The `elohim-check` plugin
@@ -49,14 +53,13 @@ version, and no version is covered by a stability guarantee.
 - **Usernames removed** from the `pay-signal` corpus. The instrument never read them,
   and no measurement moved.
 
-## The `elohim-check` package
+## The `elohim-check` package before 0.6.0
 
-Releases since `0.4.0` go to a second PyPI project,
-[`elohim-check`](https://pypi.org/project/elohim-check/). It is built from this
-repository with only the name and the version changed. The `elohim` project stays at
-`0.4.0`, which is why this repository still declares that number.
+These releases went to a second PyPI project,
+[`elohim-check`](https://pypi.org/project/elohim-check/), built from this repository with
+only the name and the version changed.
 
-### 0.5.1
+### 0.5.1, never published; included in 0.6.0
 
 - **The page on PyPI**: two links and the demo picture pointed at files that only
   exist here, so they led nowhere. The page also said the package was on no index.

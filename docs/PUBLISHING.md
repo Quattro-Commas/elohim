@@ -32,7 +32,7 @@ that has run, not the one that is about to.
 **2. Check the name, immediately before you dispatch — not now.**
 
 ```bash
-curl -s https://pypi.org/pypi/elohim/json
+curl -s https://pypi.org/pypi/elohim-check/json
 ```
 
 `{"message": "Not Found"}` means the name is free.
@@ -140,8 +140,8 @@ publisher, which is converted to a permanent one on first successful use.
 
 | Field | Value |
 |---|---|
-| PyPI project name | `elohim` |
-| Owner | `BoozeLee` |
+| PyPI project name | `elohim-check` |
+| Owner | `Quattro-Commas` |
 | Repository name | `elohim` |
 | Workflow filename | `publish.yml` |
 | Environment name | `pypi` |

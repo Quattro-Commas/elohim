@@ -564,7 +564,7 @@ def _verify_dist(dist: Path, source: str, tmp: Path, repo: Path) -> int:
                      + said.stdout + said.stderr)
     stamped = _run([str(py), "-c",
                     "import importlib.metadata as m;"
-                    "print(m.version('elohim'))"], cwd)
+                    "print(m.version('elohim-check'))"], cwd)
     if stamped.returncode != 0:
         return _fail("could not read the installed distribution's "
                      "version:\n" + stamped.stdout + stamped.stderr)

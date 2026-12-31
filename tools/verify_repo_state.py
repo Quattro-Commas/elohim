@@ -175,7 +175,7 @@ def _declared_version() -> str:
     return match.group(1)
 
 
-def check_index(name: str = "elohim") -> list[str]:
+def check_index(name: str = "elohim-check") -> list[str]:
     """Does the index serve the version this tree declares?  Needs no token.
 
     `check_visibility` has no public source and says so; this one does.
